@@ -11,6 +11,7 @@ import {
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { TimerRuntime } from '@/features/timer'
 import { isLocale, locales, type Locale } from '@/lib'
+import { ServiceWorkerRegistration } from '@/lib/pwa'
 import { createLocalizedAlternates } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site'
 import { WebVitals } from '@/lib/web-vitals'
@@ -152,6 +153,7 @@ export default async function RootLayout({ children, params }: Props) {
           <ThemeProvider>
             <TimerRuntime />
             <WebVitals />
+            <ServiceWorkerRegistration />
             {children}
           </ThemeProvider>
         </NextIntlClientProvider>

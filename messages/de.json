@@ -82,7 +82,8 @@
       "stopwatch": "Stoppuhr",
       "worldClock": "Weltuhr",
       "utcConverter": "UTC-Konverter",
-      "timeInCity": "Uhrzeit in Tokio"
+      "timeInCity": "Uhrzeit in Tokio",
+      "privacy": "Datenschutz"
     },
     "worldClock": {
       "title": "Weltuhr | Live-Uhrzeit nach Stadt",
@@ -116,6 +117,18 @@
       "heading": "Aktuelle Uhrzeit in {city}",
       "description": "Live-Ortszeit für {city} ({timezone}).",
       "backToWorldClock": "Zurück zur Weltuhr"
+    },
+    "privacy": {
+      "title": "Datenschutz | Uhr-App",
+      "heading": "Datenschutz",
+      "description": "Welche Informationen diese App verarbeitet.",
+      "backToHome": "Zur Startseite",
+      "noAccount": "Es gibt keine Konten, und die App erhebt keine personenbezogenen Daten wie Name oder E-Mail-Adresse.",
+      "local": "Farbschema, Timer-Status und die Einstellung für den Alarmton werden nur in deinem Browser (localStorage) auf deinem Gerät gespeichert. Sie werden nirgendwohin gesendet.",
+      "vitals": "Um die Ladezeit zu verbessern, sendet die App Leistungswerte der Seite (Web Vitals) zusammen mit der Art des angezeigten Bildschirms. Es werden keine persönlichen Kennungen und keine Cookies verwendet.",
+      "hosting": "Vercel, der Hoster der Website, kann im normalen Betrieb Zugriffsprotokolle (z. B. IP-Adressen) speichern.",
+      "contact": "Bei Fragen erstelle bitte ein Issue auf GitHub.",
+      "updated": "Zuletzt aktualisiert: 7. Dezember 2026"
     }
   },
   "menu": {
