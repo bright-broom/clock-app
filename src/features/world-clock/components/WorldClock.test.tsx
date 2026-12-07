@@ -41,7 +41,9 @@ describe('world clock components', () => {
       </IntlWrapper>
     )
 
-    act(() => vi.advanceTimersByTime(1000))
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
 
     expect(screen.getByText('10:30:46')).toBeInTheDocument()
   })

@@ -27,10 +27,14 @@ describe('useCurrentTime', () => {
   it('aligns updates to the next second boundary', () => {
     const { result } = renderHook(() => useCurrentTime())
 
-    act(() => vi.advanceTimersByTime(749))
+    act(() => {
+      vi.advanceTimersByTime(749)
+    })
     expect(result.current?.getMilliseconds()).toBe(250)
 
-    act(() => vi.advanceTimersByTime(1))
+    act(() => {
+      vi.advanceTimersByTime(1)
+    })
     expect(result.current?.toISOString()).toBe('2024-01-15T01:30:46.000Z')
   })
 
@@ -40,7 +44,9 @@ describe('useCurrentTime', () => {
 
     expect(first.result.current).toBe(second.result.current)
 
-    act(() => vi.advanceTimersByTime(750))
+    act(() => {
+      vi.advanceTimersByTime(750)
+    })
 
     expect(first.result.current).toBe(second.result.current)
   })
@@ -64,12 +70,16 @@ describe('useCurrentTime', () => {
     const { result } = renderHook(() => useCurrentTime())
 
     visibilityState = 'hidden'
-    act(() => document.dispatchEvent(new Event('visibilitychange')))
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
     expect(vi.getTimerCount()).toBe(0)
 
     vi.setSystemTime(new Date(start.getTime() + 30_000))
     visibilityState = 'visible'
-    act(() => document.dispatchEvent(new Event('visibilitychange')))
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
 
     expect(result.current?.getTime()).toBe(start.getTime() + 30_000)
     expect(vi.getTimerCount()).toBe(1)

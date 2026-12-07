@@ -84,7 +84,9 @@ describe('Timer', () => {
     fireEvent.click(screen.getByRole('button', { name: '1 分' }))
     fireEvent.click(screen.getByRole('button', { name: '開始' }))
 
-    act(() => vi.advanceTimersByTime(1000))
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
 
     expect(screen.getByRole('timer')).toHaveAttribute(
       'aria-label',
@@ -159,11 +161,15 @@ describe('Timer', () => {
   it('pauses, resumes, and resets', () => {
     renderTimer()
     fireEvent.click(screen.getByRole('button', { name: '開始' }))
-    act(() => vi.advanceTimersByTime(1000))
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
     fireEvent.click(screen.getByRole('button', { name: '一時停止' }))
 
     const pausedLabel = screen.getByRole('timer').getAttribute('aria-label')
-    act(() => vi.advanceTimersByTime(10_000))
+    act(() => {
+      vi.advanceTimersByTime(10_000)
+    })
     expect(screen.getByRole('timer')).toHaveAttribute('aria-label', pausedLabel)
 
     fireEvent.click(screen.getByRole('button', { name: '再開' }))
@@ -181,7 +187,9 @@ describe('Timer', () => {
     fireEvent.change(screen.getByLabelText('秒'), { target: { value: '1' } })
     fireEvent.click(screen.getByRole('button', { name: '開始' }))
 
-    act(() => vi.advanceTimersByTime(1000))
+    act(() => {
+      vi.advanceTimersByTime(1000)
+    })
 
     expect(screen.getByRole('timer')).toHaveAttribute('aria-live', 'off')
     expect(screen.getAllByText('タイマーが終了しました')).toHaveLength(2)

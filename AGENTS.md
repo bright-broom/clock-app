@@ -61,12 +61,13 @@ change repository settings without the owner asking.
 
 ## Code Style
 
-| Prefer                  | Avoid                   |
-| ----------------------- | ----------------------- |
-| `type`                  | `interface`             |
-| semantic color tokens   | hardcoded colors        |
-| relative imports in lib | circular `@/lib` in lib |
-| barrel exports          | deep file imports       |
+| Prefer                             | Avoid                   |
+| ---------------------------------- | ----------------------- |
+| `type`                             | `interface`             |
+| semantic color tokens              | hardcoded colors        |
+| relative imports in lib            | circular `@/lib` in lib |
+| barrel exports                     | deep file imports       |
+| `void promise()` when not awaiting | bare `promise()` calls  |
 
 Comments only where the reason isn't obvious from the code, kept to a line or
 two. No JSDoc on every function.

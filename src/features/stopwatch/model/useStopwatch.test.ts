@@ -40,7 +40,9 @@ describe('useStopwatch', () => {
   it('measures from a monotonic clock and pauses without drift', () => {
     const { result } = startStopwatch()
 
-    act(() => vi.advanceTimersByTime(1_250))
+    act(() => {
+      vi.advanceTimersByTime(1_250)
+    })
     expect(result.current.state.elapsedMs).toBe(1_200)
 
     act(() => result.current.actions.pause())
@@ -50,7 +52,9 @@ describe('useStopwatch', () => {
       startedAt: null,
     })
 
-    act(() => vi.advanceTimersByTime(10_000))
+    act(() => {
+      vi.advanceTimersByTime(10_000)
+    })
     expect(result.current.state.elapsedMs).toBe(1_250)
     expect(vi.getTimerCount()).toBe(0)
   })
@@ -59,10 +63,14 @@ describe('useStopwatch', () => {
     const first = startStopwatch()
     const second = renderHook(() => useStopwatch())
 
-    act(() => vi.advanceTimersByTime(500))
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
     act(() => first.result.current.actions.pause())
     act(() => second.result.current.actions.start())
-    act(() => vi.advanceTimersByTime(500))
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
 
     expect(first.result.current.state.elapsedMs).toBe(1_000)
     expect(second.result.current.state).toBe(first.result.current.state)
@@ -77,12 +85,16 @@ describe('useStopwatch', () => {
     const visibility = vi.spyOn(document, 'visibilityState', 'get')
 
     visibility.mockReturnValue('hidden')
-    act(() => document.dispatchEvent(new Event('visibilitychange')))
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
     expect(vi.getTimerCount()).toBe(0)
 
     vi.advanceTimersByTime(30_000)
     visibility.mockReturnValue('visible')
-    act(() => document.dispatchEvent(new Event('visibilitychange')))
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
 
     expect(result.current.state.elapsedMs).toBe(30_000)
     visibility.mockRestore()
@@ -111,7 +123,9 @@ describe('useStopwatch', () => {
     })
     expect(result.current.state.elapsedMs).toBe(0)
 
-    act(() => vi.advanceTimersByTime(500))
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
     act(() => {
       vi.setSystemTime(NOW - 60 * 60 * 1000)
       window.dispatchEvent(new Event('focus'))

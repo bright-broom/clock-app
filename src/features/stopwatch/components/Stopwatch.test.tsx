@@ -43,16 +43,22 @@ describe('Stopwatch', () => {
     renderStopwatch()
 
     fireEvent.click(screen.getByRole('button', { name: '開始' }))
-    act(() => vi.advanceTimersByTime(1_100))
+    act(() => {
+      vi.advanceTimersByTime(1_100)
+    })
     expect(screen.getByRole('timer')).toHaveTextContent('00:00:01.1')
 
     fireEvent.click(screen.getByRole('button', { name: '一時停止' }))
     const pausedLabel = screen.getByRole('timer').getAttribute('aria-label')
-    act(() => vi.advanceTimersByTime(5_000))
+    act(() => {
+      vi.advanceTimersByTime(5_000)
+    })
     expect(screen.getByRole('timer')).toHaveAttribute('aria-label', pausedLabel)
 
     fireEvent.click(screen.getByRole('button', { name: '再開' }))
-    act(() => vi.advanceTimersByTime(500))
+    act(() => {
+      vi.advanceTimersByTime(500)
+    })
     expect(screen.getByRole('timer')).toHaveTextContent('00:00:01.6')
 
     fireEvent.click(screen.getByRole('button', { name: 'リセット' }))
