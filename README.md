@@ -13,11 +13,58 @@ Next.js で作った時計アプリです。時計のほかにタイマー、ス
 - UTC から各都市の時刻への変換
 - 7 言語対応（日本語・英語・ドイツ語・スペイン語・フランス語・ヒンディー語・ポルトガル語）
 
-### 動きについて
+### 画面の構成
 
-- タイマーは別のページに移動しても、リロードしても続きます。ブラウザが音の再生を止めた場合でも、画面には終了したことが出ます。
-- 同じタイマーを複数のタブで開いていても、完了音は 1 回だけ鳴ります。
-- ストップウォッチはページ移動では止まりませんが、リロードすると 0 に戻ります。
+```mermaid
+flowchart LR
+  home["/ja<br/>時計"] --> timer["/ja/timer<br/>タイマー"]
+  home --> sw["/ja/stopwatch<br/>ストップウォッチ"]
+  home --> wc["/ja/world-clock<br/>世界時計"]
+  home --> utc["/ja/utc-converter<br/>UTC 変換"]
+  wc --> city["/ja/time-in/tokyo など<br/>都市ごとの時刻"]
+```
+
+URL の先頭は言語（`ja` / `en` / `de` / `es` / `fr` / `hi` / `pt`）です。右上のメニューから各画面に移れます。
+
+### タイマーの動き
+
+```mermaid
+stateDiagram-v2
+  [*] --> idle
+  idle --> running: 開始
+  running --> paused: 一時停止
+  paused --> running: 再開
+  running --> completed: 0 になった
+  completed --> running: 開始（最初から）
+  running --> idle: リセット
+  paused --> idle: リセット
+  completed --> idle: リセット
+```
+
+- 残り時間は「終了予定時刻 − 今」で毎回計算しています。タブが裏に回ってタイマー処理が間引かれても、ずれません。
+- 状態は localStorage に保存しているので、別のページに移ってもリロードしても続きます。
+- ブラウザが音の再生を止めた場合でも、画面には終了したことが出ます。
+
+同じタイマーを複数のタブで開いていても、完了音は 1 つのタブだけで鳴ります。
+
+```mermaid
+sequenceDiagram
+  participant A as タブ A
+  participant L as Web Locks / localStorage
+  participant B as タブ B
+  Note over A,B: 同じタイマーが 0 になる
+  A->>L: 鳴らす権利をもらう
+  L-->>A: OK
+  A->>A: 完了音を鳴らす
+  B->>L: 鳴らす権利をもらう
+  L-->>B: すでに A が鳴らした
+  Note over B: 鳴らさない
+```
+
+### ストップウォッチの動き
+
+- `performance.now()` で測っているので、パソコンの時計を変えても影響を受けません。
+- ページ移動では止まりませんが、リロードすると 0 に戻ります（保存していません）。
 
 ## 使っているもの
 
@@ -74,7 +121,19 @@ src/
 └── types/          型定義
 ```
 
-依存の向きや feature の作り方は [docs/architecture.md](./docs/architecture.md) に書いています。
+import は次の向きだけ許しています（逆向きは ESLint でエラーになります）。
+
+```mermaid
+flowchart LR
+  app["app<br/>ページ"] --> features["features<br/>機能ごと"]
+  features --> components["components<br/>共通 UI"]
+  components --> lib["lib<br/>共通処理"]
+  app --> components
+  app --> lib
+  features --> lib
+```
+
+feature の作り方などは [docs/architecture.md](./docs/architecture.md) に書いています。
 
 ## 依存パッケージの更新
 
