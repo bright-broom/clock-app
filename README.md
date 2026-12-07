@@ -135,6 +135,17 @@ flowchart LR
 
 feature の作り方などは [docs/architecture.md](./docs/architecture.md) に書いています。
 
+## アプリとして配布する（PWA）
+
+インストールできる Web アプリ（PWA）になっています。
+
+- `public/sw.js`：オフラインでも開けるようにする Service Worker。ページは通信優先で、つながらないときは前に開いたものを出します。
+- `src/app/manifest.ts`：アプリ名・アイコンなど。ここを変えたら Microsoft Store のパッケージを作り直します（コードの変更だけなら不要）。
+- アイコンは `node scripts/generate-icons.mjs` で `public/icons/` に作り直せます。
+- プライバシーポリシーは `/ja/privacy`（ストアの登録に使う）。
+
+Microsoft Store へは、[PWABuilder](https://www.pwabuilder.com/) に本番 URL を入れて Windows 用パッケージを作り、Partner Center から出します。
+
 ## 依存パッケージの更新
 
 Dependabot が毎週月曜に開発用パッケージの minor／patch をまとめて PR にします。major は手動で上げます。

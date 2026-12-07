@@ -122,6 +122,13 @@ export function HomeUtilityMenu() {
               </li>
             ))}
           </ul>
+          <Link
+            href={`/${locale}/privacy`}
+            className="mt-1 flex min-h-[44px] items-center border-t border-border px-3 pt-1 text-xs text-foreground-muted transition-colors hover:text-foreground"
+            onClick={() => setOpen(false)}
+          >
+            {t('privacy')}
+          </Link>
         </nav>
       ) : null}
     </div>

@@ -86,7 +86,8 @@
       "stopwatch": "ストップウォッチ",
       "worldClock": "世界時計",
       "utcConverter": "UTC変換",
-      "timeInCity": "東京の時刻"
+      "timeInCity": "東京の時刻",
+      "privacy": "プライバシー"
     },
     "worldClock": {
       "title": "世界時計 | 主要都市の現在時刻",
@@ -120,6 +121,18 @@
       "heading": "{city}の現在時刻",
       "description": "{city}（{timezone}）の現在時刻をリアルタイム表示します。",
       "backToWorldClock": "世界時計へ戻る"
+    },
+    "privacy": {
+      "title": "プライバシーポリシー | 時計アプリ",
+      "heading": "プライバシーポリシー",
+      "description": "このアプリが扱う情報について。",
+      "backToHome": "ホームへ戻る",
+      "noAccount": "アカウント登録はなく、名前やメールアドレスなどの個人情報は集めていません。",
+      "local": "カラーテーマ、タイマーの状態、完了音のオン／オフは、お使いの端末のブラウザ（localStorage）にだけ保存します。外部には送りません。",
+      "vitals": "表示速度を改善するため、ページの読み込み速度などの数値（Web Vitals）と、どの画面かの種類だけを送っています。個人を特定できる情報や Cookie は使いません。",
+      "hosting": "サイトをホスティングしている Vercel が、通常の運用のためにアクセスログ（IP アドレスなど）を記録することがあります。",
+      "contact": "お問い合わせは GitHub の Issues からどうぞ。",
+      "updated": "最終更新：2026年12月7日"
     }
   }
 }

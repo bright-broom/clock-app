@@ -398,3 +398,42 @@ test('keeps the CorpIT stopwatch state indicator above 3:1 contrast', async ({
   const lightContrast = await measureContrast()
   expect(lightContrast).toBeGreaterThanOrEqual(3)
 })
+
+test('works offline after the first visit', async ({ page, context }) => {
+  await page.goto('/ja')
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  // Reload once so the page is controlled and cached by the service worker.
+  await page.reload()
+  await expect(page.getByRole('timer')).toBeVisible()
+
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('timer')).toBeVisible()
+  await context.setOffline(false)
+})
+
+test('serves an installable manifest and a privacy page', async ({
+  page,
+  request,
+}) => {
+  const manifest = (await (
+    await request.get('/manifest.webmanifest')
+  ).json()) as {
+    id: string
+    icons: { src: string; sizes: string; purpose?: string }[]
+  }
+  expect(manifest.id).toBe('/')
+  expect(manifest.icons).toContainEqual(
+    expect.objectContaining({ sizes: '512x512', purpose: 'maskable' })
+  )
+  for (const icon of manifest.icons) {
+    expect((await request.get(icon.src)).ok(), icon.src).toBe(true)
+  }
+
+  await page.goto('/ja/privacy')
+  await expect(
+    page.getByRole('heading', { name: 'プライバシーポリシー' })
+  ).toBeVisible()
+})

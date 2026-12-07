@@ -82,7 +82,8 @@
       "stopwatch": "Cronómetro",
       "worldClock": "Reloj mundial",
       "utcConverter": "Conversor UTC",
-      "timeInCity": "Hora en Tokio"
+      "timeInCity": "Hora en Tokio",
+      "privacy": "Privacidad"
     },
     "worldClock": {
       "title": "Reloj Mundial | Hora en vivo por ciudad",
@@ -116,6 +117,18 @@
       "heading": "Hora actual en {city}",
       "description": "Hora local en vivo de {city} ({timezone}).",
       "backToWorldClock": "Volver al reloj mundial"
+    },
+    "privacy": {
+      "title": "Política de privacidad | App de reloj",
+      "heading": "Política de privacidad",
+      "description": "Qué información maneja esta aplicación.",
+      "backToHome": "Volver al inicio",
+      "noAccount": "No hay cuentas y la aplicación no recopila datos personales como tu nombre o tu correo electrónico.",
+      "local": "El tema de color, el estado del temporizador y el ajuste del sonido de alarma se guardan solo en tu navegador (localStorage), en tu dispositivo. Nunca se envían a ningún sitio.",
+      "vitals": "Para mejorar la velocidad de carga, la aplicación envía cifras de rendimiento de la página (Web Vitals) junto con el tipo de pantalla mostrada. No se usan identificadores personales ni cookies.",
+      "hosting": "Vercel, que aloja el sitio, puede guardar registros de acceso (como direcciones IP) como parte de su funcionamiento normal.",
+      "contact": "Si tienes preguntas, abre un issue en GitHub.",
+      "updated": "Última actualización: 7 de diciembre de 2026"
     }
   },
   "menu": {

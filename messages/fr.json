@@ -82,7 +82,8 @@
       "stopwatch": "Chronomètre",
       "worldClock": "Horloge mondiale",
       "utcConverter": "Convertisseur UTC",
-      "timeInCity": "Heure à Tokyo"
+      "timeInCity": "Heure à Tokyo",
+      "privacy": "Confidentialité"
     },
     "worldClock": {
       "title": "Horloge mondiale | Heure en direct par ville",
@@ -116,6 +117,18 @@
       "heading": "Heure actuelle à {city}",
       "description": "Heure locale en direct pour {city} ({timezone}).",
       "backToWorldClock": "Retour à l'horloge mondiale"
+    },
+    "privacy": {
+      "title": "Politique de confidentialité | Application Horloge",
+      "heading": "Politique de confidentialité",
+      "description": "Les informations utilisées par cette application.",
+      "backToHome": "Retour à l’accueil",
+      "noAccount": "Il n’y a pas de compte et l’application ne collecte aucune donnée personnelle comme votre nom ou votre adresse e-mail.",
+      "local": "Le thème de couleur, l’état du minuteur et le réglage du son d’alarme sont enregistrés uniquement dans votre navigateur (localStorage), sur votre appareil. Ils ne sont jamais envoyés ailleurs.",
+      "vitals": "Pour améliorer la vitesse de chargement, l’application envoie des mesures de performance de la page (Web Vitals) avec le type d’écran affiché. Aucun identifiant personnel ni cookie n’est utilisé.",
+      "hosting": "Vercel, qui héberge le site, peut conserver des journaux d’accès (comme les adresses IP) dans le cadre de son fonctionnement normal.",
+      "contact": "Pour toute question, ouvrez une issue sur GitHub.",
+      "updated": "Dernière mise à jour : 7 décembre 2026"
     }
   },
   "menu": {

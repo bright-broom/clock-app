@@ -86,7 +86,8 @@
       "stopwatch": "Stopwatch",
       "worldClock": "World Clock",
       "utcConverter": "UTC Converter",
-      "timeInCity": "Time in Tokyo"
+      "timeInCity": "Time in Tokyo",
+      "privacy": "Privacy"
     },
     "worldClock": {
       "title": "World Clock | Live Time in Major Cities",
@@ -120,6 +121,18 @@
       "heading": "Current Time in {city}",
       "description": "Live local time for {city} ({timezone}). Updated every second.",
       "backToWorldClock": "Back to world clock"
+    },
+    "privacy": {
+      "title": "Privacy Policy | Clock App",
+      "heading": "Privacy Policy",
+      "description": "What information this app handles.",
+      "backToHome": "Back to home",
+      "noAccount": "There are no accounts, and the app does not collect personal information such as your name or email address.",
+      "local": "Your color theme, timer state and alarm sound setting are stored only in your browser (localStorage) on your device. They are never sent anywhere.",
+      "vitals": "To improve loading speed, the app sends page performance numbers (Web Vitals) together with which kind of screen was shown. No personal identifiers or cookies are used.",
+      "hosting": "Vercel, which hosts the site, may keep access logs (such as IP addresses) as part of normal operation.",
+      "contact": "For questions, please open an issue on GitHub.",
+      "updated": "Last updated: December 7, 2026"
     }
   }
 }
