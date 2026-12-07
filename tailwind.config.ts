@@ -34,9 +34,6 @@ const config: Config = {
           running: 'hsl(var(--color-status-running))',
         },
       },
-      dropShadow: {
-        glow: '0 0 1.618rem hsl(var(--color-shadow))',
-      },
     },
   },
   plugins: [],

@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { memo, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { isInteractiveEventTarget } from '@/components/ui/isInteractiveEventTarget'
 
@@ -11,7 +11,7 @@ import { useStopwatch } from '../model/useStopwatch'
 import { StopwatchControls } from './StopwatchControls'
 import { StopwatchDisplay } from './StopwatchDisplay'
 
-export const Stopwatch = memo(function Stopwatch() {
+export function Stopwatch() {
   const t = useTranslations('stopwatch')
   const { state, actions } = useStopwatch()
   const [announcement, setAnnouncement] = useState('')
@@ -68,7 +68,7 @@ export const Stopwatch = memo(function Stopwatch() {
   }, [actions, state.status])
 
   return (
-    <div className="mx-auto w-full max-w-[30rem] py-[0.618rem] text-center">
+    <div className="mx-auto w-full max-w-md py-2 text-center">
       <StopwatchDisplay elapsedMs={state.elapsedMs} status={state.status} />
       <StopwatchControls
         status={state.status}
@@ -81,6 +81,4 @@ export const Stopwatch = memo(function Stopwatch() {
       </p>
     </div>
   )
-})
-
-Stopwatch.displayName = 'Stopwatch'
+}

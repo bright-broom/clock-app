@@ -1,7 +1,6 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { memo } from 'react'
 
 import type { TimerStatus } from '../model/timerMachine'
 
@@ -13,7 +12,7 @@ type Props = {
   status: TimerStatus
 }
 
-export const TimerControls = memo(function TimerControls({
+export function TimerControls({
   canStart,
   onPause,
   onReset,
@@ -29,7 +28,7 @@ export const TimerControls = memo(function TimerControls({
       : t('start')
 
   return (
-    <div className="mx-auto mt-[0.618rem] grid w-full max-w-[22rem] grid-cols-[1.618fr_1fr] gap-2">
+    <div className="mx-auto mt-2 grid w-full max-w-sm grid-cols-2 gap-2">
       <button
         type="button"
         onClick={isRunning ? onPause : onStart}
@@ -48,6 +47,4 @@ export const TimerControls = memo(function TimerControls({
       </button>
     </div>
   )
-})
-
-TimerControls.displayName = 'TimerControls'
+}

@@ -1,6 +1,6 @@
 # Clock App
 
-> Minimal clock with golden ratio aesthetics
+> Minimal clock
 
 ---
 
@@ -52,39 +52,10 @@ Feature root `index.ts`. See `docs/architecture.md`.
 
 ---
 
-## Automated Principal Review
+## Before Handoff
 
-`docs/engineering-principles.md` is the source of truth for engineering
-decisions. For every software creation, change, or bug fix, use both
-`$senior-review-remediation-loop` and `$ai-development-security-guardrails`.
-
-For every software change, run a cross-cutting review before handoff:
-
-1. Design: responsibility, dependency direction, state ownership, reversibility.
-2. Implementation: correctness, boundaries, concurrency, browser lifecycle,
-   accessibility, security and privacy.
-3. Operations: observability, failure behavior, rollback, CI and release evidence.
-4. Automatically fix in-scope, reversible findings and add regression tests.
-5. Re-run `npm run verify` after the final edit.
-
-Do not automatically Push, Merge, Deploy, change Repository protection, grant
-permissions, or weaken a quality gate. Report those as Human approval items.
-
-### Policy Automation
-
-- Do not pursue zero hardcoding. Reject unexplained magic values, duplicated
-  configuration, embedded environment values, and raw design colors.
-- Keep stable domain and protocol constraints as named, typed constants with
-  boundary tests.
-- Externalize a value only when it varies by environment or has a documented
-  no-deploy operational owner. Validate external configuration fail-closed.
-- Blocking rules must be deterministic, low-noise, actionable, and enforced by
-  `npm run review:architecture`. Subjective design advice remains advisory.
-- Temporary exceptions belong in `architecture-policy.json` with a reason,
-  owner, compensating control, and expiry within 90 days. Expired exceptions
-  fail CI. Security rules cannot be exempted.
-- Significant boundary, state ownership, persistence, external-service, or
-  irreversible decisions require an ADR under `docs/adr/`.
+Run `npm run verify` after the final edit. Do not push, merge, deploy, or
+change repository settings without the owner asking.
 
 ---
 
@@ -93,16 +64,18 @@ permissions, or weaken a quality gate. Report those as Human approval items.
 | Prefer                  | Avoid                   |
 | ----------------------- | ----------------------- |
 | `type`                  | `interface`             |
-| `memo()` components     | unnecessary re-renders  |
 | semantic color tokens   | hardcoded colors        |
 | relative imports in lib | circular `@/lib` in lib |
 | barrel exports          | deep file imports       |
 
+Comments only where the reason isn't obvious from the code, kept to a line or
+two. No JSDoc on every function.
+
 ### Patterns
 
 ```typescript
-// Component with memo
-export const X = memo(function X(props: Props) { })
+// Component
+export function X(props: Props) {}
 
 // Shared state hook
 useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
@@ -126,73 +99,22 @@ bg-black  text-white  text-white/60  slate-900
 
 ---
 
-## Golden Ratio Design
+## Visual Style
 
-```text
-φ   = 1.618
-1/φ   = 0.618  ─  primary
-1/φ²  = 0.382  ─  secondary
-1/φ³  = 0.236  ─  tertiary
-```
+Plain and quiet. The time is the only thing that should draw attention.
 
-### Visual Anchor: Colon-Centered Layout
+- Use Tailwind's default spacing, radius, and font-size scale. No arbitrary
+  "ratio" values like `mt-[1.618rem]`.
+- No glow, ambient gradients, glassmorphism (`backdrop-blur`), decorative
+  orbits/grids, blur-in entrance animations, or glowing status dots.
+- No uppercase + wide letter-spacing "eyebrow" labels.
+- Solid backgrounds and thin borders. `shadow-lg` only on popover menus.
+- The only animation on the home clock is the 1s colon blink.
 
-```text
-┌─────────────────────────────────────┐
-│                                     │
-│                                     │
-│              10 : 30 ₄₅             │
-│                 ↑                   │
-│           ─ ─ ─ ┼ ─ ─ ─  center     │
-│                 ↓                   │
-│           Mon, Jan 15, 2024         │
-│                                     │
-│                                     │
-└─────────────────────────────────────┘
-```
+### Home Clock Layout
 
-**Principle**: The colon ":" is the visual anchor, always centered on screen.
-
-| Element | Positioning | Reason                         |
-| ------- | ----------- | ------------------------------ |
-| HH:MM   | centered    | colon at exact screen center   |
-| :SS     | `absolute`  | doesn't affect colon centering |
-| Date    | flow below  | secondary info, follows anchor |
-
-```css
-/* Seconds: absolute so it doesn't shift the center */
-.seconds {
-  position: absolute;
-  left: 100%;
-}
-```
-
-### Typography Scale
-
-| Element | Size                              | Ratio |
-| ------- | --------------------------------- | ----- |
-| HH:MM   | `clamp(3.82rem, 16.18vw, 10rem)`  | 1     |
-| :SS     | `0.382em`                         | 1/φ²  |
-| Date    | `clamp(0.875rem, 2.36vw, 1.5rem)` | 1/φ³  |
-
-### Spacing & Layout
-
-| Element       | Value     | Derivation       |
-| ------------- | --------- | ---------------- |
-| Switcher pos  | `2.36%`   | 1/φ³ × 10        |
-| Colon margin  | `0.05em`  | subtle           |
-| Seconds gap   | `0.12em`  | clear separation |
-| Date margin   | `0.618em` | 1/φ              |
-| Date tracking | `0.032em` | time × φ         |
-
-### Animation & Effects
-
-| Property    | Value                              | Derivation |
-| ----------- | ---------------------------------- | ---------- |
-| Duration    | `1.618s`                           | φ          |
-| Easing      | `cubic-bezier(0.382, 0, 0.618, 1)` | 1/φ², 1/φ  |
-| Min opacity | `0.382`                            | 1/φ²       |
-| Glow spread | `1.618rem`                         | φ          |
+HH:MM is centered. Seconds are `absolute` to the right so they don't shift
+the colon off center. The date sits below.
 
 ---
 

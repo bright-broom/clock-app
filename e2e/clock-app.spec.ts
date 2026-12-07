@@ -46,9 +46,8 @@ test('uses the browser time zone independently of display language', async ({
   await expect(page).toHaveTitle('Online Digital Clock | Real-time Local Time')
   await expect(page.getByText('Europe/London')).toBeVisible()
   await expect(page.getByRole('timer')).toBeVisible()
-  await expect(page.locator('.clock-orbit-outer')).toBeVisible()
   const colonCenterDelta = await page
-    .locator('.colon-pulse')
+    .locator('.colon-blink')
     .evaluate((colon) => {
       const bounds = colon.getBoundingClientRect()
       return Math.abs(bounds.x + bounds.width / 2 - window.innerWidth / 2)
@@ -190,10 +189,7 @@ test('keeps the timer within a mobile viewport', async ({ page }) => {
   expect(stepTarget?.height).toBeGreaterThanOrEqual(44)
   expect(soundTarget?.width).toBeGreaterThanOrEqual(44)
   expect(soundTarget?.height).toBeGreaterThanOrEqual(44)
-  expect((startTarget?.width ?? 0) / (resetTarget?.width ?? 1)).toBeCloseTo(
-    1.618,
-    1
-  )
+  expect(startTarget?.width).toBeCloseTo(resetTarget?.width ?? 0, 0)
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth)
   ).toBeLessThanOrEqual(390)
@@ -248,7 +244,7 @@ test('keeps every localized timer control inside a 320px viewport', async ({
   }
 })
 
-test('uses a golden-ratio shell on wide tool pages', async ({ page }) => {
+test('lays out wide tool pages side by side', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/ja/world-clock')
 
@@ -262,8 +258,8 @@ test('uses a golden-ratio shell on wide tool pages', async ({ page }) => {
   expect(supportingBox).not.toBeNull()
   expect(primaryBox).not.toBeNull()
 
-  const totalWidth = (supportingBox?.width ?? 0) + (primaryBox?.width ?? 0)
-  expect((primaryBox?.width ?? 0) / totalWidth).toBeCloseTo(0.618, 2)
+  expect(primaryBox?.x ?? 0).toBeGreaterThan(supportingBox?.x ?? 0)
+  expect(primaryBox?.width ?? 0).toBeGreaterThan(supportingBox?.width ?? 0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     1440
   )
@@ -285,8 +281,8 @@ test('uses a golden-ratio shell on wide tool pages', async ({ page }) => {
       ? {
           dial: { left: dial.left, right: dial.right },
           value: { left: value.left, right: value.right },
-          displayWidth: display.width,
-          controlsWidth: controls.width,
+          displayRight: display.right,
+          controlsLeft: controls.left,
         }
       : null
   })
@@ -298,10 +294,9 @@ test('uses a golden-ratio shell on wide tool pages', async ({ page }) => {
   expect(timerBounds?.value.right).toBeLessThanOrEqual(
     timerBounds?.dial.right ?? 0
   )
-  expect(
-    (timerBounds?.displayWidth ?? 0) /
-      ((timerBounds?.displayWidth ?? 0) + (timerBounds?.controlsWidth ?? 1))
-  ).toBeCloseTo(0.382, 2)
+  expect(timerBounds?.controlsLeft).toBeGreaterThanOrEqual(
+    timerBounds?.displayRight ?? 0
+  )
 })
 
 test('switches and restores the CorpIT color theme', async ({ page }) => {

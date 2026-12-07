@@ -1,28 +1,13 @@
-/**
- * Pure countdown state machine.
- *
- * Deliberately free of timers, DOM and `Date.now()`: every action that depends
- * on the current instant receives `now` as an argument. The driver
- * (`useTimer`) owns all side effects, which keeps the time
- * arithmetic here fully unit-testable.
- *
- * Drift model: while running, `endsAt` (epoch ms) is the single source of
- * truth and `remainingMs` is always recomputed from it - never decremented.
- * Epoch time is used instead of `performance.now()` so the countdown stays
- * correct across device sleep; the trade-off is that a system clock change
- * (NTP correction, manual adjustment) shifts the countdown. That is accepted:
- * this is a UI timer with second-level accuracy, not a precision instrument.
- */
+// Countdown state. `now` is always passed in so this stays testable.
+// remainingMs is recomputed from endsAt rather than decremented, which keeps
+// it correct after sleep. A system clock change will shift it; fine for a UI timer.
 
 export type TimerStatus = 'idle' | 'running' | 'paused' | 'completed'
 
 export type TimerState = {
   status: TimerStatus
-  /** Configured countdown length. Survives `reset`. */
   durationMs: number
-  /** Epoch ms at which the countdown completes. Non-null only while running. */
   endsAt: number | null
-  /** Remaining ms as of the last `sync`. Derived from `endsAt` while running. */
   remainingMs: number
 }
 
@@ -31,18 +16,13 @@ export type TimerAction =
   | { type: 'start'; now: number }
   | { type: 'pause'; now: number }
   | { type: 'reset' }
-  /** Re-evaluate against the wall clock: used by the tick loop and on refocus. */
   | { type: 'sync'; now: number }
 
 export const MAX_DURATION_MS = 24 * 60 * 60 * 1000
 
 export const DEFAULT_DURATION_MS = 15 * 60 * 1000
 
-/**
- * Normalizes a requested duration to whole seconds within the supported range.
- * Zero is allowed so the duration picker can be cleared; `start` is a no-op
- * while the duration is zero.
- */
+// 0 is allowed so the picker can be cleared.
 export function clampDuration(ms: number): number {
   if (!Number.isFinite(ms) || ms <= 0) {
     return 0
@@ -51,10 +31,7 @@ export function clampDuration(ms: number): number {
   return Math.min(MAX_DURATION_MS, Math.round(ms / 1000) * 1000)
 }
 
-/**
- * Seconds to display for a remaining duration. Rounds up so a 5s countdown
- * shows "5" for a full second and reaches "0" exactly at completion.
- */
+// Round up: a 5s countdown shows "5" for a full second.
 export function toDisplaySeconds(remainingMs: number): number {
   return Math.ceil(Math.max(0, remainingMs) / 1000)
 }
@@ -75,11 +52,7 @@ export function toTimerParts(remainingMs: number): TimerParts {
   }
 }
 
-/**
- * Delay until the displayed second changes. Aligning to the remainder keeps
- * the countdown visually in step with `endsAt` instead of accumulating the
- * scheduling latency of each tick.
- */
+// Wait until the displayed second changes, aligned to endsAt.
 export function nextTickDelay(remainingMs: number): number {
   if (remainingMs <= 0) {
     return 0
@@ -107,7 +80,6 @@ export function timerReducer(
 ): TimerState {
   switch (action.type) {
     case 'setDuration': {
-      // Ignored mid-countdown; the picker is disabled while running.
       if (state.status === 'running') {
         return state
       }
@@ -126,8 +98,7 @@ export function timerReducer(
         return state
       }
 
-      // `paused` resumes what is left; `idle` and `completed` run the full
-      // duration, so pressing start on a finished timer replays it.
+      // paused resumes; idle/completed start over from the full duration
       const target =
         state.status === 'paused' ? state.remainingMs : state.durationMs
 
@@ -176,8 +147,7 @@ export function timerReducer(
         return toCompleted(state)
       }
 
-      // Keep the snapshot referentially stable until the displayed second
-      // changes, so extra syncs (refocus, visibility) do not re-render.
+      // same second -> return the same object to avoid re-renders
       if (
         toDisplaySeconds(remainingMs) === toDisplaySeconds(state.remainingMs)
       ) {
@@ -199,16 +169,11 @@ export function toPersistedTimer(state: TimerState): PersistedTimer {
   return {
     status: state.status,
     durationMs: state.durationMs,
-    // A paused countdown has no deadline, so its remainder is stored as one.
     endsAt: state.status === 'paused' ? state.remainingMs : state.endsAt,
   }
 }
 
-/**
- * Rebuilds state from persisted JSON, re-evaluated against `now`.
- * Returns `null` for anything unrecognized or implausible so the caller can
- * fall back to a fresh timer instead of trusting client storage.
- */
+// Returns null for anything that doesn't look right; caller starts fresh.
 export function parsePersistedTimer(
   raw: unknown,
   now: number
@@ -244,7 +209,6 @@ export function parsePersistedTimer(
   }
 
   if (status === 'paused') {
-    // Stored as a remainder rather than a deadline.
     if (endsAt <= 0 || endsAt > durationMs) {
       return null
     }
@@ -254,8 +218,7 @@ export function parsePersistedTimer(
 
   const remainingMs = endsAt - now
 
-  // Beyond the configured duration means the clock moved, not that time is
-  // left: discard rather than restore a countdown that would never finish.
+  // more left than the duration -> the clock moved; drop it
   if (remainingMs > durationMs) {
     return null
   }

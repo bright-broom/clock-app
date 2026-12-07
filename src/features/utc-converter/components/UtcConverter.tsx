@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { memo, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import type { Locale } from '@/lib'
 import { cityTimeZones, formatDateTimeInZone } from '@/lib/time'
@@ -12,17 +12,18 @@ type Props = {
   locale: Locale
 }
 
-const RESULT_GRID_CLASS =
-  'mt-[1.618rem] grid gap-[0.618rem] sm:grid-cols-2 sm:gap-3'
+const RESULT_GRID_CLASS = 'mt-6 grid gap-2 sm:grid-cols-2 sm:gap-3'
 const RESULT_CARD_CLASS =
   'rounded-xl border border-border bg-background-overlay p-3'
 
-export const UtcConverter = memo(function UtcConverter({ locale }: Props) {
+export function UtcConverter({ locale }: Props) {
   const t = useTranslations('seoPages.utcConverter')
   const [input, setInput] = useState('')
   const [touched, setTouched] = useState(false)
 
   useEffect(() => {
+    // set after hydration so server and client markup match
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setInput(toUtcInputValue(new Date()))
   }, [])
 
@@ -30,11 +31,11 @@ export const UtcConverter = memo(function UtcConverter({ locale }: Props) {
 
   return (
     <div
-      className="rounded-[var(--layout-card-radius)] border border-border bg-background p-[clamp(1rem,2.36vw,1.618rem)]"
+      className="rounded-xl border border-border p-4 sm:p-6"
       aria-busy={!input && !touched}
     >
       <label
-        className="block text-xs uppercase tracking-wider text-foreground-muted"
+        className="block text-xs text-foreground-muted"
         htmlFor="utc-input"
       >
         {t('utcDateTime')}
@@ -94,6 +95,4 @@ export const UtcConverter = memo(function UtcConverter({ locale }: Props) {
       ) : null}
     </div>
   )
-})
-
-UtcConverter.displayName = 'UtcConverter'
+}

@@ -102,12 +102,7 @@ function getServerSnapshot(): Date | null {
   return null
 }
 
-/**
- * Shared, second-aligned wall clock for every live-time feature.
- *
- * The server snapshot is deliberately `null` to keep hydration deterministic.
- * Background tabs stop scheduling work and catch up immediately when visible.
- */
+// One shared clock that ticks on each second. null on the server.
 export function useCurrentTime(): Date | null {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }

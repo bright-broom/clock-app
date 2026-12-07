@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { memo, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher'
 import {
@@ -16,7 +16,17 @@ import {
 
 import { LanguageSwitcher } from './LanguageSwitcher'
 
-export const HomeUtilityMenu = memo(function HomeUtilityMenu() {
+const tools = [
+  { path: 'timer', labelKey: 'timer', Icon: TimerIcon },
+  { path: 'stopwatch', labelKey: 'stopwatch', Icon: StopwatchIcon },
+  { path: 'world-clock', labelKey: 'worldClock', Icon: WorldClockIcon },
+  { path: 'utc-converter', labelKey: 'utcConverter', Icon: UtcConverterIcon },
+] as const
+
+const controlButtonClass =
+  'flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border bg-background text-foreground-muted transition-colors hover:border-foreground-muted hover:text-foreground'
+
+export function HomeUtilityMenu() {
   const [open, setOpen] = useState(false)
   const [languageOpen, setLanguageOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -54,7 +64,7 @@ export const HomeUtilityMenu = memo(function HomeUtilityMenu() {
   return (
     <div
       ref={containerRef}
-      className="absolute right-[var(--layout-gutter)] top-[var(--layout-gutter)] z-20 flex flex-col items-end"
+      className="absolute right-4 top-4 z-20 flex flex-col items-end sm:right-6 sm:top-6"
     >
       <div className="flex items-center justify-end gap-2">
         <ThemeSwitcher
@@ -77,16 +87,16 @@ export const HomeUtilityMenu = memo(function HomeUtilityMenu() {
             setLanguageOpen(false)
             setOpen((prev) => !prev)
           }}
-          className="group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border bg-background-overlay text-foreground-muted backdrop-blur-xl transition-[background-color,border-color,color] hover:border-foreground-muted hover:bg-background-overlay-strong hover:text-foreground"
+          className={controlButtonClass}
           aria-label={open ? tMenu('close') : tMenu('open')}
           aria-expanded={open}
           aria-controls="home-utility-menu"
           title={open ? tMenu('close') : tMenu('open')}
         >
           {open ? (
-            <CloseIcon className="h-[1.05rem] w-[1.05rem] transition-[filter,opacity] duration-200 ease-out group-hover:opacity-100 group-hover:brightness-125" />
+            <CloseIcon className="h-4 w-4" />
           ) : (
-            <MenuIcon className="h-[1.05rem] w-[1.05rem] transition-[filter,opacity] duration-200 ease-out group-hover:opacity-100 group-hover:brightness-125" />
+            <MenuIcon className="h-4 w-4" />
           )}
         </button>
       </div>
@@ -94,56 +104,26 @@ export const HomeUtilityMenu = memo(function HomeUtilityMenu() {
       {open ? (
         <nav
           id="home-utility-menu"
-          className="menu-enter mt-[0.618rem] w-[13rem] rounded-[1.618rem] border border-border bg-background/90 p-[0.618rem] shadow-2xl backdrop-blur-xl"
+          className="mt-2 w-52 rounded-lg border border-border bg-background p-2 shadow-lg"
           aria-label={t('heading')}
         >
           <ul className="grid gap-1">
-            <li>
-              <Link
-                ref={firstLinkRef}
-                href={`/${locale}/timer`}
-                className="group flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-sm text-foreground-muted transition-colors hover:bg-background-overlay hover:text-foreground"
-                onClick={() => setOpen(false)}
-              >
-                <TimerIcon className="h-4 w-4 transition-[filter,opacity] duration-200 ease-out group-hover:opacity-100 group-hover:brightness-125" />
-                {t('timer')}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={`/${locale}/stopwatch`}
-                className="group flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-sm text-foreground-muted transition-colors hover:bg-background-overlay hover:text-foreground"
-                onClick={() => setOpen(false)}
-              >
-                <StopwatchIcon className="h-4 w-4 transition-[filter,opacity] duration-200 ease-out group-hover:opacity-100 group-hover:brightness-125" />
-                {t('stopwatch')}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={`/${locale}/world-clock`}
-                className="group flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-sm text-foreground-muted transition-colors hover:bg-background-overlay hover:text-foreground"
-                onClick={() => setOpen(false)}
-              >
-                <WorldClockIcon className="h-4 w-4 transition-[filter,opacity] duration-200 ease-out group-hover:opacity-100 group-hover:brightness-125" />
-                {t('worldClock')}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={`/${locale}/utc-converter`}
-                className="group flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-sm text-foreground-muted transition-colors hover:bg-background-overlay hover:text-foreground"
-                onClick={() => setOpen(false)}
-              >
-                <UtcConverterIcon className="h-4 w-4 transition-[filter,opacity] duration-200 ease-out group-hover:opacity-100 group-hover:brightness-125" />
-                {t('utcConverter')}
-              </Link>
-            </li>
+            {tools.map(({ path, labelKey, Icon }, index) => (
+              <li key={path}>
+                <Link
+                  ref={index === 0 ? firstLinkRef : undefined}
+                  href={`/${locale}/${path}`}
+                  className="flex min-h-[44px] items-center gap-3 rounded-md px-3 py-2 text-sm text-foreground-muted transition-colors hover:bg-background-overlay hover:text-foreground"
+                  onClick={() => setOpen(false)}
+                >
+                  <Icon className="h-4 w-4" />
+                  {t(labelKey)}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       ) : null}
     </div>
   )
-})
-
-HomeUtilityMenu.displayName = 'HomeUtilityMenu'
+}
