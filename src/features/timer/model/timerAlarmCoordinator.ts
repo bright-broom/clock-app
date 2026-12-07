@@ -93,9 +93,7 @@ function removeOwnClaim(storage: Storage, claim: AlarmClaim) {
     ) {
       storage.removeItem(CLAIM_STORAGE_KEY)
     }
-  } catch {
-    // Optional duplicate suppression must not replace the primary timer flow.
-  }
+  } catch {}
 }
 
 async function attemptWithExclusiveOwnership(
@@ -120,8 +118,7 @@ async function attemptWithExclusiveOwnership(
     }
 
     if (!writeClaim(storage, claim)) {
-      // Playback already succeeded. Web Locks still prevents concurrent
-      // duplicates; storage only carries the claim across later requests.
+      // sound already played; ignore storage errors
     }
   }
 
@@ -187,8 +184,6 @@ export function __resetTimerAlarmCoordinator() {
   if (storage) {
     try {
       storage.removeItem(CLAIM_STORAGE_KEY)
-    } catch {
-      // Test/reset helper mirrors the production storage failure boundary.
-    }
+    } catch {}
   }
 }

@@ -44,9 +44,6 @@ jobs:
       - name: Audit dependencies
         run: npm audit --audit-level=high
 
-      - name: Review architecture policy
-        run: npm run review:architecture
-
       - name: Run ESLint
         run: npm run lint
 

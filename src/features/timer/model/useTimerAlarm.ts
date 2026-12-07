@@ -160,8 +160,7 @@ export function setTimerAlarmEnabled(enabled: boolean) {
       enabled ? ENABLED_VALUE : DISABLED_VALUE
     )
   } catch {
-    // Storage is an optional preference boundary. In-memory control remains
-    // available when persistence is disabled or full.
+    // storage unavailable — keep the setting in memory
   }
 }
 

@@ -1,7 +1,6 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { memo } from 'react'
 
 import type { StopwatchStatus } from '../model/stopwatchMachine'
 
@@ -12,7 +11,7 @@ type Props = {
   status: StopwatchStatus
 }
 
-export const StopwatchControls = memo(function StopwatchControls({
+export function StopwatchControls({
   onPause,
   onReset,
   onStart,
@@ -27,7 +26,7 @@ export const StopwatchControls = memo(function StopwatchControls({
       : t('start')
 
   return (
-    <div className="mx-auto mt-[1.618rem] grid w-full max-w-[22rem] grid-cols-[1.618fr_1fr] gap-2">
+    <div className="mx-auto mt-6 grid w-full max-w-sm grid-cols-2 gap-2">
       <button
         type="button"
         onClick={isRunning ? onPause : onStart}
@@ -45,6 +44,4 @@ export const StopwatchControls = memo(function StopwatchControls({
       </button>
     </div>
   )
-})
-
-StopwatchControls.displayName = 'StopwatchControls'
+}

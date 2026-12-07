@@ -2,7 +2,6 @@
 
 import {
   createContext,
-  memo,
   useCallback,
   useContext,
   useMemo,
@@ -25,11 +24,7 @@ type ColorThemeContextValue = {
 
 const ColorThemeContext = createContext<ColorThemeContextValue | null>(null)
 
-export const ThemeProvider = memo(function ThemeProvider({
-  children,
-}: {
-  children: ReactNode
-}) {
+export function ThemeProvider({ children }: { children: ReactNode }) {
   const colorTheme = useSyncExternalStore(
     subscribeToColorTheme,
     getColorThemeSnapshot,
@@ -50,9 +45,7 @@ export const ThemeProvider = memo(function ThemeProvider({
       {children}
     </ColorThemeContext.Provider>
   )
-})
-
-ThemeProvider.displayName = 'ThemeProvider'
+}
 
 export function useColorTheme(): ColorThemeContextValue {
   const value = useContext(ColorThemeContext)

@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { memo, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const PRESET_MINUTES = [1, 5, 15] as const
 const DURATION_FIELDS = ['hours', 'minutes', 'seconds'] as const
@@ -62,7 +62,7 @@ function StepArrow({ direction }: { direction: 'down' | 'up' }) {
   )
 }
 
-const DurationFieldInput = memo(function DurationFieldInput({
+function DurationFieldInput({
   disabled,
   field,
   label,
@@ -164,15 +164,9 @@ const DurationFieldInput = memo(function DurationFieldInput({
       </div>
     </div>
   )
-})
+}
 
-DurationFieldInput.displayName = 'DurationFieldInput'
-
-export const DurationPicker = memo(function DurationPicker({
-  disabled,
-  durationMs,
-  onChange,
-}: Props) {
+export function DurationPicker({ disabled, durationMs, onChange }: Props) {
   const t = useTranslations('timer')
   const fields = toFields(durationMs)
 
@@ -183,7 +177,7 @@ export const DurationPicker = memo(function DurationPicker({
 
   return (
     <fieldset disabled={disabled} className="w-full" aria-label={t('label')}>
-      <div className="grid grid-cols-3 divide-x divide-border overflow-hidden rounded-[var(--layout-card-radius)] border border-border bg-background-overlay">
+      <div className="grid grid-cols-3 divide-x divide-border overflow-hidden rounded-xl border border-border">
         {DURATION_FIELDS.map((field) => (
           <DurationFieldInput
             key={field}
@@ -197,7 +191,7 @@ export const DurationPicker = memo(function DurationPicker({
       </div>
 
       <div
-        className="mt-[0.618rem] grid grid-cols-3 gap-[0.382rem]"
+        className="mt-2 grid grid-cols-3 gap-1.5"
         role="group"
         aria-label={t('presets')}
       >
@@ -224,6 +218,4 @@ export const DurationPicker = memo(function DurationPicker({
       </div>
     </fieldset>
   )
-})
-
-DurationPicker.displayName = 'DurationPicker'
+}
