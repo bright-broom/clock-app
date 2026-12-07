@@ -10,14 +10,7 @@ import {
   type StopwatchState,
 } from './stopwatchMachine'
 
-/**
- * Runtime-scoped stopwatch driver.
- *
- * The singleton survives Client-side route unmounts and catches up from a
- * monotonic clock when mounted again. A full page reload intentionally starts
- * a new stopwatch; browser persistence would require a separate cross-runtime
- * clock and data-lifecycle contract.
- */
+// Survives route changes; a full reload resets it (not persisted on purpose).
 
 const initialState = createStopwatchState()
 

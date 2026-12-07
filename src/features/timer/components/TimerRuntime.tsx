@@ -13,10 +13,7 @@ type PendingAlarm = {
   expiresAt: number
 }
 
-/**
- * Keeps countdown scheduling and completion ownership alive outside the timer
- * route. It renders no UI; the timer screen remains a view over shared state.
- */
+// Mounted in the layout so the countdown and alarm keep working on other pages.
 export function TimerRuntime() {
   const { state } = useTimer()
   const { availability, enabled } = useTimerAlarm()

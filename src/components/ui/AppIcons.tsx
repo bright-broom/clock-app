@@ -1,9 +1,8 @@
-import { memo } from 'react'
 import type { SVGProps } from 'react'
 
 type IconProps = SVGProps<SVGSVGElement>
 
-export const BackIcon = memo(function BackIcon(props: IconProps) {
+export function BackIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <path
@@ -15,10 +14,9 @@ export const BackIcon = memo(function BackIcon(props: IconProps) {
       />
     </svg>
   )
-})
-BackIcon.displayName = 'BackIcon'
+}
 
-export const EarthIcon = memo(function EarthIcon(props: IconProps) {
+export function EarthIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.7" />
@@ -32,10 +30,9 @@ export const EarthIcon = memo(function EarthIcon(props: IconProps) {
       />
     </svg>
   )
-})
-EarthIcon.displayName = 'EarthIcon'
+}
 
-export const MenuIcon = memo(function MenuIcon(props: IconProps) {
+export function MenuIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <rect x="4.5" y="5" width="15" height="3" rx="1.5" fill="currentColor" />
@@ -59,10 +56,9 @@ export const MenuIcon = memo(function MenuIcon(props: IconProps) {
       />
     </svg>
   )
-})
-MenuIcon.displayName = 'MenuIcon'
+}
 
-export const CloseIcon = memo(function CloseIcon(props: IconProps) {
+export function CloseIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <path
@@ -73,10 +69,9 @@ export const CloseIcon = memo(function CloseIcon(props: IconProps) {
       />
     </svg>
   )
-})
-CloseIcon.displayName = 'CloseIcon'
+}
 
-export const PaletteIcon = memo(function PaletteIcon(props: IconProps) {
+export function PaletteIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <path
@@ -91,10 +86,9 @@ export const PaletteIcon = memo(function PaletteIcon(props: IconProps) {
       <circle cx="14.6" cy="7.2" r="1.15" fill="currentColor" opacity="0.58" />
     </svg>
   )
-})
-PaletteIcon.displayName = 'PaletteIcon'
+}
 
-export const WorldClockIcon = memo(function WorldClockIcon(props: IconProps) {
+export function WorldClockIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.7" />
@@ -114,12 +108,9 @@ export const WorldClockIcon = memo(function WorldClockIcon(props: IconProps) {
       <circle cx="12" cy="12" r="1.2" fill="currentColor" />
     </svg>
   )
-})
-WorldClockIcon.displayName = 'WorldClockIcon'
+}
 
-export const UtcConverterIcon = memo(function UtcConverterIcon(
-  props: IconProps
-) {
+export function UtcConverterIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <rect
@@ -149,10 +140,9 @@ export const UtcConverterIcon = memo(function UtcConverterIcon(
       />
     </svg>
   )
-})
-UtcConverterIcon.displayName = 'UtcConverterIcon'
+}
 
-export const TimerIcon = memo(function TimerIcon(props: IconProps) {
+export function TimerIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <circle cx="12" cy="13" r="7.5" stroke="currentColor" strokeWidth="1.7" />
@@ -166,10 +156,9 @@ export const TimerIcon = memo(function TimerIcon(props: IconProps) {
       <circle cx="12" cy="13" r="1.1" fill="currentColor" />
     </svg>
   )
-})
-TimerIcon.displayName = 'TimerIcon'
+}
 
-export const StopwatchIcon = memo(function StopwatchIcon(props: IconProps) {
+export function StopwatchIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
       <circle cx="12" cy="13" r="7.5" stroke="currentColor" strokeWidth="1.7" />
@@ -183,5 +172,4 @@ export const StopwatchIcon = memo(function StopwatchIcon(props: IconProps) {
       <circle cx="12" cy="13" r="1.1" fill="currentColor" />
     </svg>
   )
-})
-StopwatchIcon.displayName = 'StopwatchIcon'
+}

@@ -3,7 +3,6 @@ type ClockGlyphProps = {
   minimumStroke: number
   minimumCenterDot: number
   minimumMarkerSize: number
-  shadow: string
   markerOffset: number
 }
 
@@ -12,7 +11,6 @@ export function ClockGlyph({
   minimumStroke,
   minimumCenterDot,
   minimumMarkerSize,
-  shadow,
   markerOffset,
 }: ClockGlyphProps) {
   const dialSize = canvasSize * 0.7
@@ -27,13 +25,11 @@ export function ClockGlyph({
         width: dialSize,
         height: dialSize,
         borderRadius: '999px',
-        border: `${ringWidth}px solid rgba(255, 255, 255, 0.92)`,
-        background: 'rgba(255, 255, 255, 0.06)',
+        border: `${ringWidth}px solid #FFFFFF`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
-        boxShadow: shadow,
       }}
     >
       <div
@@ -44,7 +40,6 @@ export function ClockGlyph({
           height: markerSize,
           borderRadius: 999,
           backgroundColor: '#FFFFFF',
-          opacity: 0.95,
         }}
       />
       <div
@@ -63,7 +58,7 @@ export function ClockGlyph({
           position: 'absolute',
           width: handWidth,
           height: dialSize * 0.24,
-          backgroundColor: '#CCFBF1',
+          backgroundColor: '#FFFFFF',
           borderRadius: 999,
           transform: 'translate(18%, 7%) rotate(106deg)',
           transformOrigin: 'bottom center',

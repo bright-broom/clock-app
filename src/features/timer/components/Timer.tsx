@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { memo, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { isInteractiveEventTarget } from '@/components/ui/isInteractiveEventTarget'
 
@@ -14,7 +14,7 @@ import { SoundToggleButton } from './SoundToggleButton'
 import { TimerControls } from './TimerControls'
 import { TimerDisplay } from './TimerDisplay'
 
-export const Timer = memo(function Timer() {
+export function Timer() {
   const t = useTranslations('timer')
   const { state, actions } = useTimer()
   const [announcement, setAnnouncement] = useState('')
@@ -35,16 +35,6 @@ export const Timer = memo(function Timer() {
       previousStatus.current = state.status
     }
   }, [state.status, t])
-
-  useEffect(() => {
-    if (
-      state.status === 'completed' &&
-      soundEnabled &&
-      (alarmAvailability === 'blocked' || alarmAvailability === 'unsupported')
-    ) {
-      setAnnouncement(`${t('status.completed')}。${t('soundUnavailable')}`)
-    }
-  }, [alarmAvailability, soundEnabled, state.status, t])
 
   useEffect(() => {
     if (state.status !== 'running' && state.status !== 'paused') {
@@ -89,13 +79,18 @@ export const Timer = memo(function Timer() {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [actions, prepareAlarm, state.status])
 
+  const soundFailed =
+    state.status === 'completed' &&
+    soundEnabled &&
+    (alarmAvailability === 'blocked' || alarmAvailability === 'unsupported')
+
   const start = () => {
     prepareAlarm()
     actions.start()
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-[56rem] items-center gap-x-[var(--layout-cluster-gap)] gap-y-[1rem] md:grid-cols-[minmax(14rem,0.382fr)_minmax(20rem,0.618fr)]">
+    <div className="mx-auto grid w-full max-w-4xl items-center gap-x-10 gap-y-4 md:grid-cols-2">
       <div className="min-w-0 text-center" data-timer-region="display">
         <TimerDisplay
           durationMs={state.durationMs}
@@ -105,7 +100,7 @@ export const Timer = memo(function Timer() {
       </div>
 
       <div
-        className="mx-auto w-full min-w-0 max-w-xl text-center md:border-l md:border-border md:pl-[var(--layout-cluster-gap)]"
+        className="mx-auto w-full min-w-0 max-w-xl text-center md:border-l md:border-border md:pl-10"
         data-timer-region="controls"
       >
         <DurationPicker
@@ -120,7 +115,7 @@ export const Timer = memo(function Timer() {
           onPause={actions.pause}
           onReset={actions.reset}
         />
-        <div className="mt-[0.618rem] flex justify-center">
+        <div className="mt-2 flex justify-center">
           <SoundToggleButton
             availability={alarmAvailability}
             enabled={soundEnabled}
@@ -135,10 +130,10 @@ export const Timer = memo(function Timer() {
         </div>
       </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
-        {announcement}
+        {soundFailed
+          ? `${t('status.completed')}。${t('soundUnavailable')}`
+          : announcement}
       </p>
     </div>
   )
-})
-
-Timer.displayName = 'Timer'
+}

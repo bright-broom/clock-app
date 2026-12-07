@@ -1,7 +1,6 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { memo } from 'react'
 
 import type { TimerAlarmAvailability } from '../model/useTimerAlarm'
 
@@ -39,11 +38,7 @@ function SoundStateIcon({ enabled }: { enabled: boolean }) {
   )
 }
 
-export const SoundToggleButton = memo(function SoundToggleButton({
-  availability,
-  enabled,
-  onToggle,
-}: Props) {
+export function SoundToggleButton({ availability, enabled, onToggle }: Props) {
   const t = useTranslations('timer')
   const unavailable =
     enabled && (availability === 'blocked' || availability === 'unsupported')
@@ -61,21 +56,12 @@ export const SoundToggleButton = memo(function SoundToggleButton({
       data-state={enabled ? 'on' : 'off'}
       onClick={onToggle}
       title={label}
-      className="relative inline-grid min-h-[44px] min-w-[44px] touch-manipulation place-items-center rounded-full border border-border bg-background-overlay p-1 text-foreground-muted transition-[background-color,border-color,color] hover:border-foreground-muted hover:bg-background-overlay-strong hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
+      className={`relative inline-grid min-h-[44px] min-w-[44px] touch-manipulation place-items-center rounded-full border border-border transition-colors hover:border-foreground-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${enabled ? 'text-foreground' : 'text-foreground-muted'}`}
     >
-      <span
-        className={`grid h-8 w-8 place-items-center rounded-full transition-colors motion-reduce:transition-none ${
-          enabled
-            ? 'bg-primary text-primary-foreground'
-            : 'bg-background-overlay-strong text-foreground-muted'
-        }`}
-        aria-hidden="true"
-      >
-        <SoundStateIcon enabled={enabled} />
-      </span>
+      <SoundStateIcon enabled={enabled} />
       {unavailable ? (
         <span
-          className="absolute right-0 top-0 grid h-4 w-4 place-items-center rounded-full bg-accent text-[0.625rem] font-bold leading-none text-accent-foreground"
+          className="absolute right-0 top-0 grid h-4 w-4 place-items-center rounded-full bg-foreground text-[0.625rem] font-bold leading-none text-background"
           aria-hidden="true"
         >
           !
@@ -83,6 +69,4 @@ export const SoundToggleButton = memo(function SoundToggleButton({
       ) : null}
     </button>
   )
-})
-
-SoundToggleButton.displayName = 'SoundToggleButton'
+}

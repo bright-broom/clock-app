@@ -1,4 +1,3 @@
-/** Serializes structured data without allowing values to end the script tag. */
 export function serializeJsonLd(value: unknown): string {
   return JSON.stringify(value)
     .replace(/</g, '\\u003c')

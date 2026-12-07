@@ -17,10 +17,7 @@ type State = {
 }
 
 class ErrorBoundaryInner extends Component<ErrorBoundaryInnerProps, State> {
-  constructor(props: ErrorBoundaryInnerProps) {
-    super(props)
-    this.state = { hasError: false }
-  }
+  state: State = { hasError: false }
 
   static getDerivedStateFromError(): State {
     return { hasError: true }
@@ -59,26 +56,14 @@ type ErrorBoundaryProps = {
   logPrefix?: string
 }
 
-export function ErrorBoundary({
-  children,
-  fallback,
-  logPrefix,
-}: ErrorBoundaryProps) {
+export function ErrorBoundary(props: ErrorBoundaryProps) {
   const t = useTranslations('error')
 
-  const innerProps: ErrorBoundaryInnerProps = {
-    children,
-    errorMessage: t('featureError'),
-    retryText: t('retry'),
-  }
-
-  if (fallback !== undefined) {
-    innerProps.fallback = fallback
-  }
-
-  if (logPrefix !== undefined) {
-    innerProps.logPrefix = logPrefix
-  }
-
-  return <ErrorBoundaryInner {...innerProps} />
+  return (
+    <ErrorBoundaryInner
+      {...props}
+      errorMessage={t('featureError')}
+      retryText={t('retry')}
+    />
+  )
 }

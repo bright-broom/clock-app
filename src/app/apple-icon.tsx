@@ -18,8 +18,7 @@ export default function AppleIcon() {
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: '30%',
-        background:
-          'radial-gradient(circle at 24% 20%, rgba(255,255,255,0.28), transparent 34%), linear-gradient(150deg, #0A1324 10%, #10356A 58%, #0EA5A2 100%)',
+        background: '#000000',
       }}
     >
       <ClockGlyph
@@ -27,7 +26,6 @@ export default function AppleIcon() {
         minimumStroke={8}
         minimumCenterDot={14}
         minimumMarkerSize={8}
-        shadow="0 8px 18px rgba(0,0,0,0.28)"
         markerOffset={3}
       />
     </div>,

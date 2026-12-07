@@ -65,10 +65,7 @@ function isSameOriginBrowserRequest(request: Request): boolean {
   const fetchSite = request.headers.get('sec-fetch-site')
   const origin = request.headers.get('origin')
 
-  // Origin metadata reduces accidental and ordinary cross-site submissions,
-  // but it is attacker-controlled outside a browser and is not authentication.
-  // Treat accepted metrics as untrusted and enforce distributed rate limits at
-  // the CDN/WAF boundary.
+  // Origin can be spoofed outside a browser. Real rate limiting is at the CDN.
   if (!fetchSite && !origin) {
     return false
   }
@@ -198,9 +195,7 @@ export async function POST(request: Request) {
       return jsonResponse(false, 400)
     }
 
-    // This structured record is intentionally retained by next.config.js so
-    // the hosting platform can ingest it without an additional SaaS dependency.
-    // The validated payload contains no user identifiers or request metadata.
+    // kept by next.config.js (removeConsole exclude) so the host can collect it
     console.info(
       JSON.stringify({
         level: 'info',

@@ -14,19 +14,8 @@ import {
   type TimerState,
 } from './timerMachine'
 
-/**
- * Singleton store driving the countdown state machine.
- *
- * Shared module state (rather than per-component state) lets the display,
- * controls and progress ring subscribe to one countdown, and lets the timer
- * survive unmounting: `endsAt` is the source of truth, so remounting simply
- * re-syncs against the wall clock.
- *
- * Background tabs throttle - and may freeze - `setTimeout`, so the tick loop is
- * never trusted for correctness. Every wake-up recomputes from `endsAt`, and
- * refocus/visibility events force an immediate re-sync. Firing exactly on time
- * while the tab is frozen would require a service worker and is out of scope.
- */
+// Module-level store so the timer keeps running across route changes.
+// Background tabs throttle setTimeout, so every tick re-syncs from endsAt.
 
 const STORAGE_KEY = 'clock-app:timer:v2'
 const LEGACY_STORAGE_KEY = 'clock-app:timer:v1'
@@ -129,8 +118,7 @@ function handleTick() {
 }
 
 function shouldPersist(prev: TimerState, next: TimerState): boolean {
-  // Ticks are not persisted: `endsAt` alone reconstructs a running countdown,
-  // so only command-driven transitions need a write.
+  // ticks don't need saving; endsAt is enough to restore
   return (
     prev.status !== next.status ||
     prev.durationMs !== next.durationMs ||
@@ -152,8 +140,6 @@ function dispatch(action: TimerAction) {
     }
   }
 
-  // Re-armed on every dispatch: a `sync` that left the snapshot untouched still
-  // needs the next tick scheduled, and commands start or stop the countdown.
   if (listeners.size > 0) {
     scheduleTick()
   }
@@ -189,15 +175,11 @@ function persist() {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(envelope))
     storageRevision = { updatedAt, sourceId: localSourceId }
   } catch {
-    // Storage may be unavailable (private mode, quota). The countdown keeps
-    // working in memory; only cross-reload restore is lost.
+    // storage unavailable (private mode etc.) — keep going in memory
   }
 }
 
-/**
- * Restores persisted state once, after mount. Never called during render so the
- * hydration pass keeps matching the server-rendered markup.
- */
+// Called after mount, not during render, to avoid hydration mismatch.
 function hydrate() {
   if (hydrated) {
     return
@@ -243,9 +225,7 @@ function syncFromStorage(event: StorageEvent) {
 
   let currentValue: string | null
   try {
-    // The current storage value, rather than the queued event payload, is the
-    // source of truth. This makes every tab converge on the actual last write
-    // even when two commands used the same millisecond revision.
+    // read storage directly instead of the event payload so tabs agree
     currentValue = window.localStorage.getItem(STORAGE_KEY)
   } catch {
     return
@@ -306,7 +286,6 @@ function subscribe(listener: () => void): () => void {
   if (isFirst) {
     hydrate()
     addEventListeners()
-    // Catches up on time that passed while nothing was mounted.
     dispatch({ type: 'sync', now: Date.now() })
   }
 
@@ -335,7 +314,6 @@ export type TimerActions = {
   reset: () => void
 }
 
-// Module-level so the identity stays stable across renders.
 const actions: TimerActions = {
   setDuration: (ms) => dispatch({ type: 'setDuration', ms }),
   start: () => dispatch({ type: 'start', now: Date.now() }),
