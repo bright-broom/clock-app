@@ -1,19 +1,11 @@
-/**
- * Pure stopwatch state machine.
- *
- * Browser timers only request a refresh. Elapsed time is always derived from
- * the monotonic instant supplied by the driver, so delayed or throttled ticks
- * do not accumulate drift and system-clock adjustments cannot change elapsed
- * time.
- */
+// Elapsed time comes from performance.now(), not tick counts, so throttled
+// ticks and system clock changes don't affect it.
 
 export type StopwatchStatus = 'idle' | 'running' | 'paused'
 
 export type StopwatchState = {
   status: StopwatchStatus
-  /** Elapsed milliseconds captured at `startedAt`. */
   elapsedMs: number
-  /** Monotonic instant used as the next delta origin while running. */
   startedAt: number | null
 }
 

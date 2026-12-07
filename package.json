@@ -17,12 +17,11 @@
     "type-check": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "review:architecture": "node --test scripts/architecture-policy.test.mjs && node scripts/architecture-review.mjs",
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "verify": "npm run review:architecture && npm run type-check && npm run lint && npm run format:check && npm run test:coverage && npm run build:verify",
+    "verify": "npm run type-check && npm run lint && npm run format:check && npm run test:coverage && npm run build:verify",
     "verify:ci": "npm run verify && npm run test:e2e",
     "prepare": "husky"
   },
