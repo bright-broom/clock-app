@@ -67,7 +67,7 @@ export function Timer() {
         if (state.status === 'running') {
           actions.pause()
         } else {
-          prepareAlarm()
+          void prepareAlarm()
           actions.start()
         }
       } else if (event.key.toLowerCase() === 'r') {
@@ -85,7 +85,7 @@ export function Timer() {
     (alarmAvailability === 'blocked' || alarmAvailability === 'unsupported')
 
   const start = () => {
-    prepareAlarm()
+    void prepareAlarm()
     actions.start()
   }
 
