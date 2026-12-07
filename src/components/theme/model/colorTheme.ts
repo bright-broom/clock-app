@@ -21,11 +21,7 @@ export function nextColorTheme(theme: ColorTheme): ColorTheme {
   )
 }
 
-/**
- * Serializes a value for embedding inside an inline <script>. Escapes the characters that could end the
- * script element or the string early (</script>, <!--, U+2028/2029), so the output is safe even if a
- * value ever stops being a constant.
- */
+// Escape </script>, <!-- and U+2028/2029 for inline <script>.
 function toScriptLiteral(value: unknown): string {
   return JSON.stringify(value)
     .replace(/</g, '\\u003c')

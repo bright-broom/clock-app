@@ -1,23 +1,18 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { memo, useMemo } from 'react'
+import { useMemo } from 'react'
 
 import { defaultLocale, isLocale } from '@/lib'
 import { formatDateInZone, formatTimePartsInZone } from '@/lib/time'
 import { getBrowserTimeZone, useCurrentTime } from '@/lib/time/client'
 
-import { DateDisplay } from './DateDisplay'
-import { TimeDisplay } from './TimeDisplay'
-
-const LOADING_PLACEHOLDER = '--:--:--'
-
-export const Clock = memo(function Clock() {
+export function Clock() {
   const currentTime = useCurrentTime()
   const t = useTranslations()
   const rawLocale = useLocale()
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale
-  const timeZone = useMemo(getBrowserTimeZone, [])
+  const timeZone = useMemo(() => getBrowserTimeZone(), [])
 
   if (!currentTime) {
     return (
@@ -27,10 +22,10 @@ export const Clock = memo(function Clock() {
         aria-label={t('time.loading')}
       >
         <div
-          className="text-[clamp(3.82rem,16.18vw,10rem)] font-extralight tracking-[0.02em] text-foreground-disabled"
+          className="text-[clamp(4rem,16vw,10rem)] font-extralight text-foreground-disabled"
           aria-hidden="true"
         >
-          {LOADING_PLACEHOLDER}
+          --:--:--
         </div>
       </div>
     )
@@ -41,7 +36,7 @@ export const Clock = memo(function Clock() {
     locale,
     timeZone
   )
-  const formattedDate = formatDateInZone(currentTime, locale, timeZone)
+  const date = formatDateInZone(currentTime, locale, timeZone)
 
   return (
     <div
@@ -49,15 +44,34 @@ export const Clock = memo(function Clock() {
       role="timer"
       aria-label={t('time.ariaLabel', { hours, minutes, seconds })}
     >
-      <div className="mb-[1.618rem] flex items-center justify-center gap-[1rem] text-[0.618rem] font-medium uppercase tracking-[0.236em] text-foreground-muted sm:mb-[2.618rem] sm:text-[0.7rem]">
-        <span className="h-px w-[2.618rem] bg-border sm:w-[3.82rem]" />
-        <span>{timeZone.replaceAll('_', ' ')}</span>
-        <span className="h-px w-[2.618rem] bg-border sm:w-[3.82rem]" />
+      <p className="mb-6 text-xs text-foreground-muted sm:mb-10">
+        {timeZone.replaceAll('_', ' ')}
+      </p>
+
+      <div className="relative inline-flex items-baseline text-[clamp(4rem,16vw,10rem)] font-extralight leading-none tracking-tight text-foreground">
+        <span className="tabular-nums">{hours}</span>
+        <span
+          className="colon-blink mx-[0.05em] -translate-y-[0.1em]"
+          aria-hidden="true"
+        >
+          :
+        </span>
+        <span className="tabular-nums">{minutes}</span>
+        <span
+          className="absolute left-full ml-[0.2em] text-[0.3em] tabular-nums text-foreground-muted"
+          aria-hidden="true"
+        >
+          {seconds}
+        </span>
       </div>
-      <TimeDisplay hours={hours} minutes={minutes} seconds={seconds} />
-      <DateDisplay date={formattedDate} />
+
+      <p
+        role="status"
+        aria-label={`${t('date.todaysDate')} ${date}`}
+        className="mt-8 text-[clamp(0.875rem,1.6vw,1.125rem)] text-foreground-muted sm:mt-10"
+      >
+        {date}
+      </p>
     </div>
   )
-})
-
-Clock.displayName = 'Clock'
+}
