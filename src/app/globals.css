@@ -45,7 +45,7 @@
   }
 
   .timer-dial-value {
-    font-size: clamp(2rem, 20cqi, 4.8rem);
+    font-size: clamp(1.75rem, 16.5cqi, 4.8rem);
   }
 
   .colon-blink {
