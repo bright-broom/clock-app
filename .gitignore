@@ -25,3 +25,6 @@ next-env.d.ts
 # tools
 .claude/
 .vercel/
+
+# store screenshots (scripts/generate-store-screenshots.mjs)
+store-screenshots/

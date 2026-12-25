@@ -8,43 +8,43 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "シンプル時計"
+            "value": "ひとめ時計"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Simple Clock"
+            "value": "Hitome Clock"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reloj simple"
+            "value": "Hitome Clock"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relógio"
+            "value": "Hitome Clock"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Horloge"
+            "value": "Hitome Clock"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uhr"
+            "value": "Hitome Clock"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "घड़ी"
+            "value": "Hitome Clock"
           }
         }
       }

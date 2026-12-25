@@ -525,3 +525,22 @@ test('follows the system between light and dark', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await expect(page.locator('html')).not.toHaveClass(/light/)
 })
+
+test('draws every lap bar to the same scale', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('/de/stopwatch')
+  await page.getByRole('button', { name: 'Starten' }).click()
+  for (const pause of [300, 700, 500]) {
+    await page.waitForTimeout(pause)
+    await page.getByRole('button', { name: 'Runde' }).click()
+  }
+
+  await expect(page.getByText('Langsamste')).toBeVisible()
+  const widths = await page
+    .locator('[data-lap-bar]')
+    .evaluateAll((bars) =>
+      bars.map((bar) => Math.round(bar.getBoundingClientRect().width))
+    )
+  expect(widths).toHaveLength(3)
+  expect(new Set(widths).size).toBe(1)
+})

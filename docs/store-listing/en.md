@@ -2,6 +2,12 @@
 
 ## App Store
 
+### 名前（30 文字まで）
+
+```text
+Hitome Clock
+```
+
 ### サブタイトル（30 文字まで）
 
 ```text
@@ -65,6 +71,12 @@ Light and dark can follow your device or stay fixed. Available in English, Japan
 ```
 
 ## Microsoft Store
+
+### 名前
+
+```text
+Hitome Clock
+```
 
 ### 短い説明
 

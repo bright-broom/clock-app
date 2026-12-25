@@ -14,17 +14,20 @@ export function LapList({ splits }: Props) {
   const longest = Math.max(...laps.map(({ durationMs }) => durationMs), 1)
 
   return (
-    <ol aria-label={t('laps')} className="w-full">
+    <ol
+      aria-label={t('laps')}
+      className="grid w-full grid-cols-[1.75rem_1fr_auto_auto] gap-x-3"
+    >
       {laps.map(({ number, durationMs, mark }) => (
         <li
           key={number}
-          className="grid min-h-[56px] grid-cols-[1.75rem_1fr_auto_auto] items-center gap-3"
+          className="col-span-full grid min-h-[56px] grid-cols-subgrid items-center"
         >
           <span className="text-foreground-muted">
             <span className="sr-only">{t('lapNumber', { number })}</span>
             <span aria-hidden="true">{number}</span>
           </span>
-          <span aria-hidden="true">
+          <span aria-hidden="true" data-lap-bar>
             <span
               className={`block h-[3px] rounded-full ${mark === 'fastest' ? 'bg-now' : 'bg-foreground'}`}
               style={{ width: `${(durationMs / longest) * 100}%` }}

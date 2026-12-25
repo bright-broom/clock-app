@@ -2,6 +2,12 @@
 
 ## App Store
 
+### 名前（30 文字まで）
+
+```text
+Hitome Clock
+```
+
 ### サブタイトル（30 文字まで）
 
 ```text
@@ -65,6 +71,12 @@ El modo claro u oscuro puede seguir el del dispositivo o quedar fijo. Disponible
 ```
 
 ## Microsoft Store
+
+### 名前
+
+```text
+Hitome Clock
+```
 
 ### 短い説明
 
