@@ -64,7 +64,7 @@ sequenceDiagram
 ### ストップウォッチの動き
 
 - `performance.now()` で測っているので、パソコンの時計を変えても影響を受けません。
-- ページ移動では止まりませんが、リロードすると 0 に戻ります（保存していません）。
+- ページ移動では止まりませんが、リロードすると 0 に戻ります（保存していません）。iOS アプリでは保存していて、アプリを閉じても計測が続きます。
 
 ## 使っているもの
 
@@ -135,16 +135,15 @@ flowchart LR
 
 feature の作り方などは [docs/architecture.md](./docs/architecture.md) に書いています。
 
-## アプリとして配布する（PWA）
+## アプリとして配布する
 
-インストールできる Web アプリ（PWA）になっています。
+iPhone / iPad は App Store、Windows は Microsoft Store で配布します。手順は [docs/store-release.md](./docs/store-release.md) に書いています。
 
-- `public/sw.js`：オフラインでも開けるようにする Service Worker。ページは通信優先で、つながらないときは前に開いたものを出します。
-- `src/app/manifest.ts`：アプリ名・アイコンなど。ここを変えたら Microsoft Store のパッケージを作り直します（コードの変更だけなら不要）。
-- アイコンは `node scripts/generate-icons.mjs` で `public/icons/` に作り直せます。
+- `npm run build:ios`：iOS アプリに入れる画面を作り、`ios/` に反映します。
+- `public/sw.js`：Web 版をオフラインでも開けるようにする Service Worker。ページは通信優先で、つながらないときは前に開いたものを出します。
+- `src/app/manifest.ts`：インストールできる Web アプリ（PWA）としての名前・アイコンなど。
+- アイコンは `node scripts/generate-icons.mjs` で作り直せます（iOS の分も含みます）。
 - プライバシーポリシーは `/ja/privacy`（ストアの登録に使う）。
-
-Microsoft Store へは、[PWABuilder](https://www.pwabuilder.com/) に本番 URL を入れて Windows 用パッケージを作り、Partner Center から出します。
 
 ## 依存パッケージの更新
 
