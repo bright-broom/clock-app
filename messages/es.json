@@ -33,7 +33,8 @@
       "running": "Temporizador iniciado",
       "paused": "Temporizador pausado",
       "completed": "Temporizador finalizado"
-    }
+    },
+    "notificationsOff": "Las notificaciones están desactivadas, así que la app no puede avisarte mientras está cerrada. Actívalas en Ajustes."
   },
   "stopwatch": {
     "label": "Cronómetro",
@@ -125,10 +126,11 @@
       "backToHome": "Volver al inicio",
       "noAccount": "No hay cuentas y la aplicación no recopila datos personales como tu nombre o tu correo electrónico.",
       "local": "El tema de color, el estado del temporizador y el ajuste del sonido de alarma se guardan solo en tu navegador (localStorage), en tu dispositivo. Nunca se envían a ningún sitio.",
+      "nativeApp": "La app para iPhone y iPad funciona por completo en tu dispositivo. Las cifras de rendimiento y los registros de acceso descritos abajo solo se aplican a la versión web; la app no envía nada.",
       "vitals": "Para mejorar la velocidad de carga, la aplicación envía cifras de rendimiento de la página (Web Vitals) junto con el tipo de pantalla mostrada. No se usan identificadores personales ni cookies.",
       "hosting": "Vercel, que aloja el sitio, puede guardar registros de acceso (como direcciones IP) como parte de su funcionamiento normal.",
       "contact": "Si tienes preguntas, abre un issue en GitHub.",
-      "updated": "Última actualización: 7 de diciembre de 2026"
+      "updated": "Última actualización: 25 de diciembre de 2026"
     }
   },
   "menu": {

@@ -32,7 +32,7 @@ export default async function Home({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <main className="relative flex min-h-[100svh] bg-background">
+      <main className="min-h-screen-safe relative flex bg-background">
         <h1 className="sr-only">{t('title')}</h1>
         <p className="sr-only">{t('description')}</p>
 

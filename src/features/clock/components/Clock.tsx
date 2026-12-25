@@ -4,11 +4,13 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 
 import { defaultLocale, isLocale } from '@/lib'
+import { useKeepAwake } from '@/lib/native'
 import { formatDateInZone, formatTimePartsInZone } from '@/lib/time'
 import { getBrowserTimeZone, useCurrentTime } from '@/lib/time/client'
 
 export function Clock() {
   const currentTime = useCurrentTime()
+  useKeepAwake(true)
   const t = useTranslations()
   const rawLocale = useLocale()
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale

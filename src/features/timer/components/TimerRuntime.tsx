@@ -2,11 +2,15 @@
 
 import { useCallback, useEffect, useRef } from 'react'
 
+import { isNativeApp } from '@/lib/native'
+
 import { requestTimerCompletionAlarm } from '../model/timerAlarmCoordinator'
 import { useTimer } from '../model/useTimer'
 import { prepareTimerAlarm, useTimerAlarm } from '../model/useTimerAlarm'
 
 const ALARM_RETRY_WINDOW_MS = 30_000
+// Past this the notification has already rung in the background.
+const NATIVE_LATE_ALARM_MS = 3000
 
 type PendingAlarm = {
   completionKey: string
@@ -41,7 +45,8 @@ export function TimerRuntime() {
       enabled &&
       state.status === 'completed' &&
       previousStatus.current !== 'completed' &&
-      lastDeadline.current !== null
+      lastDeadline.current !== null &&
+      !(isNativeApp && Date.now() - lastDeadline.current > NATIVE_LATE_ALARM_MS)
     ) {
       void requestAlarm(`v1:${Math.trunc(lastDeadline.current)}`)
     }

@@ -33,7 +33,8 @@
       "running": "Minuteur démarré",
       "paused": "Minuteur en pause",
       "completed": "Minuteur terminé"
-    }
+    },
+    "notificationsOff": "Les notifications sont désactivées : l’app ne peut pas vous prévenir quand elle est fermée. Activez-les dans Réglages."
   },
   "stopwatch": {
     "label": "Chronomètre",
@@ -125,10 +126,11 @@
       "backToHome": "Retour à l’accueil",
       "noAccount": "Il n’y a pas de compte et l’application ne collecte aucune donnée personnelle comme votre nom ou votre adresse e-mail.",
       "local": "Le thème de couleur, l’état du minuteur et le réglage du son d’alarme sont enregistrés uniquement dans votre navigateur (localStorage), sur votre appareil. Ils ne sont jamais envoyés ailleurs.",
+      "nativeApp": "L’app iPhone et iPad fonctionne entièrement sur votre appareil. Les mesures de performance et les journaux d’accès décrits ci-dessous ne concernent que la version web ; l’app n’envoie rien.",
       "vitals": "Pour améliorer la vitesse de chargement, l’application envoie des mesures de performance de la page (Web Vitals) avec le type d’écran affiché. Aucun identifiant personnel ni cookie n’est utilisé.",
       "hosting": "Vercel, qui héberge le site, peut conserver des journaux d’accès (comme les adresses IP) dans le cadre de son fonctionnement normal.",
       "contact": "Pour toute question, ouvrez une issue sur GitHub.",
-      "updated": "Dernière mise à jour : 7 décembre 2026"
+      "updated": "Dernière mise à jour : 25 décembre 2026"
     }
   },
   "menu": {

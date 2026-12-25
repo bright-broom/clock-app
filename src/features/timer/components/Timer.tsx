@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
 import { isInteractiveEventTarget } from '@/components/ui/isInteractiveEventTarget'
+import { useKeepAwake, useTimerNotificationDenied } from '@/lib/native'
 
 import { toTimerParts } from '../model/timerMachine'
 import { useTimer } from '../model/useTimer'
@@ -17,6 +18,8 @@ import { TimerDisplay } from './TimerDisplay'
 export function Timer() {
   const t = useTranslations('timer')
   const { state, actions } = useTimer()
+  const notificationDenied = useTimerNotificationDenied()
+  useKeepAwake(state.status === 'running')
   const [announcement, setAnnouncement] = useState('')
   const previousStatus = useRef(state.status)
   const {
@@ -128,6 +131,11 @@ export function Timer() {
             }}
           />
         </div>
+        {notificationDenied ? (
+          <p className="mt-3 text-xs leading-relaxed text-foreground-muted">
+            {t('notificationsOff')}
+          </p>
+        ) : null}
       </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {soundFailed

@@ -7,6 +7,7 @@ import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 
 import { EarthIcon } from '@/components/ui/AppIcons'
 import { isLocale, locales, type Locale } from '@/lib'
+import { saveLocalePreference } from '@/lib/native'
 
 type Props = {
   open: boolean
@@ -54,6 +55,7 @@ export function LanguageSwitcher({ open, onOpenChange }: Props) {
     const localePattern = new RegExp(`^/${locale}(?=/|$)`)
     const newPathname = pathname.replace(localePattern, `/${nextLocale}`)
     onOpenChange(false)
+    saveLocalePreference(nextLocale)
     router.push(newPathname)
   }
 

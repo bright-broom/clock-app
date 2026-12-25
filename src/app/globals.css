@@ -16,10 +16,29 @@
     background-color: hsl(var(--color-bg-primary));
     color: hsl(var(--color-fg-primary));
     min-height: 100svh;
+    /* 0 everywhere except the iOS app, which draws under the notch. */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  /* Keeps scrolled content from showing behind the iOS status bar. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: env(safe-area-inset-top);
+    background-color: hsl(var(--color-bg-primary));
   }
 }
 
 @layer components {
+  .min-h-screen-safe {
+    min-height: calc(
+      100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+    );
+  }
+
   .timer-dial {
     container-type: inline-size;
     width: min(64vw, 42svh, 21rem, 100%);

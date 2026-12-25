@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
 import { isInteractiveEventTarget } from '@/components/ui/isInteractiveEventTarget'
+import { useKeepAwake } from '@/lib/native'
 
 import { toStopwatchParts } from '../model/stopwatchMachine'
 import { useStopwatch } from '../model/useStopwatch'
@@ -14,6 +15,7 @@ import { StopwatchDisplay } from './StopwatchDisplay'
 export function Stopwatch() {
   const t = useTranslations('stopwatch')
   const { state, actions } = useStopwatch()
+  useKeepAwake(state.status === 'running')
   const [announcement, setAnnouncement] = useState('')
   const previousStatus = useRef(state.status)
   const { hours, minutes, seconds } = toStopwatchParts(state.elapsedMs)

@@ -46,6 +46,7 @@ export default async function PrivacyPage({ params }: Props) {
       <div className="max-w-2xl space-y-4 text-sm leading-relaxed text-foreground sm:text-base">
         <p>{t('noAccount')}</p>
         <p>{t('local')}</p>
+        <p>{t('nativeApp')}</p>
         <p>{t('vitals')}</p>
         <p>{t('hosting')}</p>
         <p>

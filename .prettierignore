@@ -1,5 +1,7 @@
 node_modules
 .next
+ios
+out
 dist
 coverage
 *.min.js

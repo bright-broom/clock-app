@@ -9,8 +9,9 @@ import {
   DEFAULT_COLOR_THEME,
 } from '@/components/theme/model/colorTheme'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
-import { TimerRuntime } from '@/features/timer'
+import { TimerNotification, TimerRuntime } from '@/features/timer'
 import { isLocale, locales, type Locale } from '@/lib'
+import { isNativeApp } from '@/lib/native'
 import { ServiceWorkerRegistration } from '@/lib/pwa'
 import { createLocalizedAlternates } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site'
@@ -122,6 +123,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: '#000000',
+  ...(isNativeApp ? { viewportFit: 'cover' } : {}),
 }
 
 export function generateStaticParams() {
@@ -152,8 +154,14 @@ export default async function RootLayout({ children, params }: Props) {
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <TimerRuntime />
-            <WebVitals />
-            <ServiceWorkerRegistration />
+            {isNativeApp ? (
+              <TimerNotification />
+            ) : (
+              <>
+                <WebVitals />
+                <ServiceWorkerRegistration />
+              </>
+            )}
             {children}
           </ThemeProvider>
         </NextIntlClientProvider>

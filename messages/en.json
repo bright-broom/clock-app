@@ -33,7 +33,8 @@
       "running": "Timer started",
       "paused": "Timer paused",
       "completed": "Timer complete"
-    }
+    },
+    "notificationsOff": "Notifications are off, so the app can’t alert you while it’s closed. Turn them on in the Settings app."
   },
   "stopwatch": {
     "label": "Stopwatch",
@@ -129,10 +130,11 @@
       "backToHome": "Back to home",
       "noAccount": "There are no accounts, and the app does not collect personal information such as your name or email address.",
       "local": "Your color theme, timer state and alarm sound setting are stored only in your browser (localStorage) on your device. They are never sent anywhere.",
+      "nativeApp": "The iPhone and iPad app runs entirely on your device. The performance numbers and access logs described below apply only to the web version; the app sends nothing.",
       "vitals": "To improve loading speed, the app sends page performance numbers (Web Vitals) together with which kind of screen was shown. No personal identifiers or cookies are used.",
       "hosting": "Vercel, which hosts the site, may keep access logs (such as IP addresses) as part of normal operation.",
       "contact": "For questions, please open an issue on GitHub.",
-      "updated": "Last updated: December 7, 2026"
+      "updated": "Last updated: December 25, 2026"
     }
   }
 }
