@@ -139,9 +139,9 @@ function DurationFieldInput({
             }
           }}
           onWheel={(event) => event.currentTarget.blur()}
-          className="h-[5.5rem] w-full min-w-0 bg-transparent px-1 text-center font-mono text-[clamp(1.5rem,7vw,2.25rem)] text-foreground outline-none [appearance:textfield] disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="h-[5.5rem] w-full min-w-0 bg-transparent px-1 text-center text-3xl font-light text-foreground outline-none [appearance:textfield] disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
-        <div className="grid grid-rows-2 border-l border-border">
+        <div className="grid grid-rows-2">
           <button
             type="button"
             disabled={disabled || value >= MAX_FIELD_VALUE[field]}
@@ -156,7 +156,7 @@ function DurationFieldInput({
             disabled={disabled || value <= 0}
             aria-label={t('decreaseField', { field: label })}
             onClick={() => commit(value - 1)}
-            className="focus-visible:outline-inset grid min-h-[44px] touch-manipulation place-items-center border-t border-border text-foreground-muted transition-colors hover:bg-background-overlay-strong hover:text-foreground focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-25"
+            className="focus-visible:outline-inset grid min-h-[44px] touch-manipulation place-items-center text-foreground-muted transition-colors hover:bg-background-overlay-strong hover:text-foreground focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-25"
           >
             <StepArrow direction="down" />
           </button>
@@ -177,7 +177,7 @@ export function DurationPicker({ disabled, durationMs, onChange }: Props) {
 
   return (
     <fieldset disabled={disabled} className="w-full" aria-label={t('label')}>
-      <div className="grid grid-cols-3 divide-x divide-border overflow-hidden rounded-xl border border-border">
+      <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl bg-background-overlay">
         {DURATION_FIELDS.map((field) => (
           <DurationFieldInput
             key={field}
@@ -205,10 +205,10 @@ export function DurationPicker({ disabled, durationMs, onChange }: Props) {
               type="button"
               onClick={() => onChange(presetMs)}
               aria-pressed={selected}
-              className={`min-h-[44px] touch-manipulation whitespace-nowrap rounded-full border px-2 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm ${
+              className={`min-h-[44px] touch-manipulation whitespace-nowrap rounded-full px-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 ${
                 selected
-                  ? 'border-primary bg-primary text-primary-foreground'
-                  : 'border-transparent bg-background-overlay text-foreground-muted hover:bg-background-overlay-strong hover:text-foreground'
+                  ? 'bg-background-overlay-strong font-semibold text-foreground'
+                  : 'bg-background-overlay text-foreground-muted hover:bg-background-overlay-strong hover:text-foreground'
               }`}
             >
               {t('presetLabel', { minutes })}

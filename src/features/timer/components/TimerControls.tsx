@@ -5,7 +5,9 @@ import { useTranslations } from 'next-intl'
 import type { TimerStatus } from '../model/timerMachine'
 
 type Props = {
+  canExtend: boolean
   canStart: boolean
+  onExtend: () => void
   onPause: () => void
   onReset: () => void
   onStart: () => void
@@ -13,7 +15,9 @@ type Props = {
 }
 
 export function TimerControls({
+  canExtend,
   canStart,
+  onExtend,
   onPause,
   onReset,
   onStart,
@@ -28,23 +32,29 @@ export function TimerControls({
       : t('start')
 
   return (
-    <div className="mx-auto mt-2 grid w-full max-w-sm grid-cols-2 gap-2">
+    <div className="grid w-full grid-cols-2 gap-2">
       <button
         type="button"
         onClick={isRunning ? onPause : onStart}
         disabled={!isRunning && !canStart}
-        className="min-h-[44px] w-full touch-manipulation rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-30"
+        className={`button-primary ${isRunning && !canExtend ? 'col-span-2' : ''}`}
       >
         {primaryLabel}
       </button>
-      <button
-        type="button"
-        onClick={onReset}
-        disabled={status === 'idle'}
-        className="min-h-[44px] w-full touch-manipulation rounded-full border border-border px-4 text-sm font-semibold text-foreground-muted transition-colors hover:bg-background-overlay-strong hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-30"
-      >
-        {t('reset')}
-      </button>
+      {!isRunning ? (
+        <button
+          type="button"
+          onClick={onReset}
+          disabled={status === 'idle'}
+          className="button-secondary"
+        >
+          {t('reset')}
+        </button>
+      ) : canExtend ? (
+        <button type="button" onClick={onExtend} className="button-secondary">
+          {t('addMinute')}
+        </button>
+      ) : null}
     </div>
   )
 }

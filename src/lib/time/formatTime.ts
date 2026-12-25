@@ -22,7 +22,7 @@ function getFormatter(
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
-          hour12: false,
+          hourCycle: 'h23',
           timeZone,
         }
       : kind === 'date-time'
@@ -33,7 +33,7 @@ function getFormatter(
             hour: '2-digit',
             minute: '2-digit',
             second: '2-digit',
-            hour12: false,
+            hourCycle: 'h23',
             timeZone,
           }
         : {
@@ -66,12 +66,14 @@ export function formatTimeInZone(
 export function formatTimePartsInZone(
   date: Date,
   locale: Locale,
-  timeZone: string
+  timeZone: string,
+  hour12 = false
 ): ZonedTimeParts {
   const parts = getFormatter(locale, timeZone, 'time').formatToParts(date)
+  const hours = parts.find((part) => part.type === 'hour')?.value ?? '--'
 
   return {
-    hours: parts.find((part) => part.type === 'hour')?.value ?? '--',
+    hours: hour12 ? String(Number(hours) % 12 || 12) : hours,
     minutes: parts.find((part) => part.type === 'minute')?.value ?? '--',
     seconds: parts.find((part) => part.type === 'second')?.value ?? '--',
   }

@@ -1,39 +1,50 @@
 :root {
-  --color-bg-primary: 0 0% 0%;
-  --color-bg-overlay: 0 0% 100% / 0.1;
-  --color-bg-overlay-strong: 0 0% 100% / 0.2;
+  --color-bg-primary: 200 17% 7%;
+  --color-bg-overlay: 160 10% 94% / 0.08;
+  --color-bg-overlay-strong: 160 10% 94% / 0.16;
 
-  --color-fg-primary: 0 0% 100%;
-  --color-fg-muted: 0 0% 100% / 0.5;
-  --color-fg-disabled: 0 0% 100% / 0.2;
+  --color-fg-primary: 160 10% 94%;
+  --color-fg-muted: 193 8% 64%;
+  --color-fg-disabled: 193 8% 64% / 0.45;
 
-  --color-border-default: 0 0% 100% / 0.2;
+  --color-border-default: 196 12% 24%;
 
-  --color-primary: 0 0% 100%;
-  --color-primary-foreground: 0 0% 0%;
-  --color-accent: 0 0% 100%;
-  --color-accent-foreground: 0 0% 0%;
-  --color-ring: 0 0% 100%;
-  --color-status-running: 0 0% 100%;
+  --color-primary: 160 10% 94%;
+  --color-primary-foreground: 200 17% 7%;
+  --color-accent: 160 10% 94%;
+  --color-accent-foreground: 200 17% 7%;
+  --color-ring: 160 10% 94%;
+  --color-status-running: 11 87% 62%;
+
+  /* The line that marks "now", the timer's level, and day and night. */
+  --color-now: 11 87% 62%;
+  --color-level: 194 22% 15%;
+  --color-day: 193 14% 62%;
+  --color-night: 198 24% 17%;
 }
 
 html.light {
-  --color-bg-primary: 0 0% 100%;
-  --color-bg-overlay: 0 0% 0% / 0.05;
-  --color-bg-overlay-strong: 0 0% 0% / 0.1;
+  --color-bg-primary: 150 9% 96%;
+  --color-bg-overlay: 200 13% 9% / 0.06;
+  --color-bg-overlay-strong: 200 13% 9% / 0.12;
 
-  --color-fg-primary: 0 0% 0%;
-  --color-fg-muted: 0 0% 0% / 0.5;
-  --color-fg-disabled: 0 0% 0% / 0.2;
+  --color-fg-primary: 200 13% 9%;
+  --color-fg-muted: 193 8% 34%;
+  --color-fg-disabled: 193 8% 34% / 0.45;
 
-  --color-border-default: 0 0% 0% / 0.2;
+  --color-border-default: 170 7% 80%;
 
-  --color-primary: 0 0% 0%;
-  --color-primary-foreground: 0 0% 100%;
-  --color-accent: 0 0% 0%;
-  --color-accent-foreground: 0 0% 100%;
-  --color-ring: 0 0% 0%;
-  --color-status-running: 0 0% 0%;
+  --color-primary: 200 13% 9%;
+  --color-primary-foreground: 150 9% 96%;
+  --color-accent: 200 13% 9%;
+  --color-accent-foreground: 150 9% 96%;
+  --color-ring: 200 13% 9%;
+  --color-status-running: 10 69% 48%;
+
+  --color-now: 10 69% 48%;
+  --color-level: 169 13% 83%;
+  --color-day: 173 14% 87%;
+  --color-night: 199 20% 18%;
 }
 
 /*
@@ -59,6 +70,11 @@ html[data-color-theme='corpit'] {
   --color-accent-foreground: 216 39% 16%;
   --color-ring: 166 94% 51%;
   --color-status-running: 166 94% 51%;
+
+  --color-now: 166 94% 51%;
+  --color-level: 196 45% 20%;
+  --color-day: 172 32% 58%;
+  --color-night: 216 44% 11%;
 }
 
 html.light[data-color-theme='corpit'] {
@@ -78,4 +94,9 @@ html.light[data-color-theme='corpit'] {
   --color-accent-foreground: 216 39% 16%;
   --color-ring: 173 73% 27%;
   --color-status-running: 173 73% 27%;
+
+  --color-now: 173 73% 27%;
+  --color-level: 168 35% 86%;
+  --color-day: 168 32% 87%;
+  --color-night: 216 39% 20%;
 }

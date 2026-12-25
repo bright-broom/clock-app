@@ -9,6 +9,8 @@ export type TimerState = {
   durationMs: number
   endsAt: number | null
   remainingMs: number
+  // Time added while running. Reset takes it off again.
+  extendedMs?: number
 }
 
 export type TimerAction =
@@ -16,6 +18,7 @@ export type TimerAction =
   | { type: 'start'; now: number }
   | { type: 'pause'; now: number }
   | { type: 'reset' }
+  | { type: 'extend'; ms: number; now: number }
   | { type: 'sync'; now: number }
 
 export const MAX_DURATION_MS = 24 * 60 * 60 * 1000
@@ -100,14 +103,18 @@ export function timerReducer(
 
       // paused resumes; idle/completed start over from the full duration
       const target =
-        state.status === 'paused' ? state.remainingMs : state.durationMs
+        state.status === 'paused'
+          ? state.remainingMs
+          : state.durationMs - (state.extendedMs ?? 0)
 
       if (target <= 0) {
         return state
       }
 
       return {
-        ...state,
+        ...(state.status === 'completed' && state.extendedMs
+          ? createTimerState(state.durationMs - state.extendedMs)
+          : state),
         status: 'running',
         endsAt: action.now + target,
         remainingMs: target,
@@ -133,7 +140,38 @@ export function timerReducer(
         return state
       }
 
-      return createTimerState(state.durationMs)
+      return createTimerState(state.durationMs - (state.extendedMs ?? 0))
+    }
+
+    case 'extend': {
+      if (state.status === 'idle') {
+        return state
+      }
+
+      const remainingMs =
+        state.status === 'running' && state.endsAt !== null
+          ? Math.max(0, state.endsAt - action.now)
+          : state.remainingMs
+      const added = Math.min(action.ms, MAX_DURATION_MS - state.durationMs)
+
+      if (added <= 0) {
+        return state
+      }
+
+      const extended = {
+        ...state,
+        durationMs: state.durationMs + added,
+        extendedMs: (state.extendedMs ?? 0) + added,
+        remainingMs: remainingMs + added,
+      }
+
+      return state.status === 'paused'
+        ? extended
+        : {
+            ...extended,
+            status: 'running',
+            endsAt: action.now + remainingMs + added,
+          }
     }
 
     case 'sync': {
@@ -163,6 +201,7 @@ export type PersistedTimer = {
   status: TimerStatus
   durationMs: number
   endsAt: number | null
+  extendedMs?: number
 }
 
 export function toPersistedTimer(state: TimerState): PersistedTimer {
@@ -170,6 +209,7 @@ export function toPersistedTimer(state: TimerState): PersistedTimer {
     status: state.status,
     durationMs: state.durationMs,
     endsAt: state.status === 'paused' ? state.remainingMs : state.endsAt,
+    ...(state.extendedMs ? { extendedMs: state.extendedMs } : {}),
   }
 }
 
@@ -192,10 +232,18 @@ export function parsePersistedTimer(
     return null
   }
 
-  const base = createTimerState(durationMs)
+  const extendedMs = candidate.extendedMs
+  const base: TimerState = {
+    ...createTimerState(durationMs),
+    ...(typeof extendedMs === 'number' &&
+    extendedMs > 0 &&
+    extendedMs < durationMs
+      ? { extendedMs }
+      : {}),
+  }
 
   if (status === 'idle') {
-    return base
+    return createTimerState(durationMs)
   }
 
   if (status === 'completed') {

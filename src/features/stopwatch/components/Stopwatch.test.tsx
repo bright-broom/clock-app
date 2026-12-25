@@ -30,7 +30,7 @@ describe('Stopwatch', () => {
   it('renders an accessible zero state', () => {
     renderStopwatch()
 
-    expect(screen.getByRole('timer')).toHaveTextContent('00:00:00.0')
+    expect(screen.getByRole('timer')).toHaveTextContent('0:00.0')
     expect(screen.getByRole('timer')).toHaveAttribute(
       'aria-label',
       '経過時間 00 時間 00 分 00.0 秒'
@@ -46,7 +46,7 @@ describe('Stopwatch', () => {
     act(() => {
       vi.advanceTimersByTime(1_100)
     })
-    expect(screen.getByRole('timer')).toHaveTextContent('00:00:01.1')
+    expect(screen.getByRole('timer')).toHaveTextContent('0:01.1')
 
     fireEvent.click(screen.getByRole('button', { name: '一時停止' }))
     const pausedLabel = screen.getByRole('timer').getAttribute('aria-label')
@@ -59,11 +59,28 @@ describe('Stopwatch', () => {
     act(() => {
       vi.advanceTimersByTime(500)
     })
-    expect(screen.getByRole('timer')).toHaveTextContent('00:00:01.6')
+    expect(screen.getByRole('timer')).toHaveTextContent('0:01.6')
 
+    fireEvent.click(screen.getByRole('button', { name: '一時停止' }))
     fireEvent.click(screen.getByRole('button', { name: 'リセット' }))
-    expect(screen.getByRole('timer')).toHaveTextContent('00:00:00.0')
+    expect(screen.getByRole('timer')).toHaveTextContent('0:00.0')
     expect(screen.getByRole('button', { name: 'リセット' })).toBeDisabled()
+  })
+
+  it('lists laps, newest first, and names the fastest and slowest', () => {
+    renderStopwatch()
+    fireEvent.click(screen.getByRole('button', { name: '開始' }))
+    for (const ms of [2000, 1000, 3000]) {
+      act(() => {
+        vi.advanceTimersByTime(ms)
+      })
+      fireEvent.click(screen.getByRole('button', { name: 'ラップ' }))
+    }
+
+    const laps = screen.getAllByRole('listitem').map((item) => item.textContent)
+    expect(laps[0]).toMatch(/ラップ 3.*最遅0:03\.0$/)
+    expect(laps[1]).toMatch(/ラップ 2.*最速0:01\.0$/)
+    expect(laps[2]).toMatch(/ラップ 1.*0:02\.0$/)
   })
 
   it('supports keyboard control without hijacking focused links', () => {

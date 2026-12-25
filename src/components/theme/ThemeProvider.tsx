@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useSyncExternalStore,
 } from 'react'
@@ -16,6 +17,7 @@ import {
   subscribeToColorTheme,
 } from './adapters/colorThemeDom'
 import type { ColorTheme } from './model/colorTheme'
+import { applyAppearance, subscribeToAppearance } from './useAppearance'
 
 type ColorThemeContextValue = {
   colorTheme: ColorTheme
@@ -30,6 +32,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     getColorThemeSnapshot,
     getServerColorThemeSnapshot
   )
+
+  // Follow the system while the page is open, even with settings closed.
+  useEffect(() => {
+    applyAppearance()
+    return subscribeToAppearance(() => undefined)
+  }, [])
 
   const setColorTheme = useCallback((theme: ColorTheme) => {
     setDocumentColorTheme(theme)

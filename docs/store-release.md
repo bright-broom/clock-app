@@ -19,11 +19,14 @@ Web 版の全ページを静的に書き出し、Capacitor のアプリに同梱
 - タイマーの終了を iOS の通知に任せる。ロック中もアプリ終了後も鳴る
 - ストップウォッチの状態を保存する。時刻は `Date.now()` を使う（`performance.now()` は端末のスリープ中に止まることがある）
 - 時計の表示中と、タイマー・ストップウォッチの動作中は画面を消さない
+- ステータスバーの文字色を、アプリの外観の設定に合わせる
 - Web Vitals と Service Worker は入れない
 
 `next.config.js` は iOS 向けのとき `pageExtensions` を `tsx` だけにして、サーバーが要るもの（proxy、API、sitemap など）を外している。アプリに入れる画面は `.tsx` で書く。
 
 ウィジェットの都市は `ios/App/WorldClockWidget/City.swift` にある。`src/lib/time/timeZones.ts` を変えたら合わせる。
+
+ストアに載せる名前と説明文（7 言語）は [store-listing](./store-listing/README.md) にある。
 
 ### ビルドとアップロード
 

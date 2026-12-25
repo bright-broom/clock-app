@@ -1,6 +1,20 @@
-import type { StopwatchState } from './stopwatchMachine'
+import { MAX_LAPS, type StopwatchState } from './stopwatchMachine'
 
 const STORAGE_KEY = 'clock-app:stopwatch:v1'
+
+function parseLaps(value: unknown, elapsedMs: number): { laps?: number[] } {
+  if (!Array.isArray(value) || value.length === 0 || value.length > MAX_LAPS) {
+    return {}
+  }
+
+  const ascending = value.every(
+    (lap, index) =>
+      Number.isSafeInteger(lap) &&
+      lap > (index === 0 ? 0 : value[index - 1]) &&
+      lap <= elapsedMs
+  )
+  return ascending ? { laps: value as number[] } : {}
+}
 
 export function parseStoredStopwatch(
   raw: string | null,
@@ -24,8 +38,10 @@ export function parseStoredStopwatch(
     return null
   }
 
+  const laps = parseLaps(candidate.laps, elapsedMs)
+
   if (status === 'paused') {
-    return { status, elapsedMs, startedAt: null }
+    return { status, elapsedMs, startedAt: null, ...laps }
   }
 
   // started in the future -> the clock moved; drop it
@@ -35,7 +51,7 @@ export function parseStoredStopwatch(
     Number.isSafeInteger(startedAt) &&
     startedAt <= now
   ) {
-    return { status, elapsedMs, startedAt }
+    return { status, elapsedMs, startedAt, ...laps }
   }
 
   return null

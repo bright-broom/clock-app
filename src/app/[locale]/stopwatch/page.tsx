@@ -36,12 +36,7 @@ export default async function StopwatchPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'seoPages.stopwatch' })
 
   return (
-    <ToolPageShell
-      backHref={`/${locale}`}
-      backLabel={t('backToHome')}
-      heading={t('heading')}
-      layout="focused"
-    >
+    <ToolPageShell heading={t('heading')} layout="focused">
       <Stopwatch />
     </ToolPageShell>
   )

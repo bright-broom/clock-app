@@ -2,9 +2,7 @@
   "metadata": {
     "title": "オンラインデジタル時計 | リアルタイム現在時刻",
     "description": "1秒ごとに更新されるミニマルなオンラインデジタル時計。多言語対応で現在時刻をすぐ確認できます。",
-    "appName": "時計アプリ",
-    "siteName": "時計アプリ",
-    "ogImageAlt": "デジタル時刻を表示する時計アプリのプレビュー画像",
+    "ogImageAlt": "デジタル時刻を表示する時計のプレビュー画像",
     "keywords": "オンライン時計,デジタル時計,現在時刻,リアルタイム時計,多言語対応時計,世界時計"
   },
   "time": {
@@ -34,7 +32,22 @@
       "paused": "タイマーを一時停止しました",
       "completed": "タイマーが終了しました"
     },
-    "notificationsOff": "通知がオフのため、画面を閉じている間は終了をお知らせできません。設定アプリで通知をオンにしてください。"
+    "notificationsOff": "通知がオフのため、画面を閉じている間は終了をお知らせできません。設定アプリで通知をオンにしてください。",
+    "name": "名前",
+    "defaultName": "タイマー {number}",
+    "endsAt": "{time} に終了",
+    "addMinute": "＋1分",
+    "add": "タイマーを追加",
+    "remove": "{name}を削除",
+    "others": "ほかのタイマー",
+    "mode": "種類",
+    "countdown": "カウントダウン",
+    "cycle": "集中と休憩",
+    "focus": "集中",
+    "rest": "休憩",
+    "rounds": "回数",
+    "phase": "{phase} {round}/{rounds}",
+    "done": "終了"
   },
   "stopwatch": {
     "label": "ストップウォッチ",
@@ -47,7 +60,12 @@
       "idle": "ストップウォッチをリセットしました",
       "running": "ストップウォッチを開始しました",
       "paused": "ストップウォッチを一時停止しました"
-    }
+    },
+    "lap": "ラップ",
+    "laps": "ラップの一覧",
+    "lapNumber": "ラップ {number}",
+    "fastest": "最速",
+    "slowest": "最遅"
   },
   "date": {
     "todaysDate": "今日の日付"
@@ -76,10 +94,6 @@
       "corpit": "CorpIT"
     }
   },
-  "menu": {
-    "open": "メニューを開く",
-    "close": "メニューを閉じる"
-  },
   "seoPages": {
     "home": {
       "heading": "時刻ツール",
@@ -93,29 +107,26 @@
     "worldClock": {
       "title": "世界時計 | 主要都市の現在時刻",
       "heading": "世界時計",
-      "description": "世界の主要都市の現在時刻をリアルタイムで表示します。1秒ごとに更新されます。",
-      "backToHome": "ホームへ戻る"
+      "description": "世界の主要都市の現在時刻をリアルタイムで表示します。1秒ごとに更新されます。"
     },
     "utcConverter": {
       "title": "UTC変換 | UTCから各都市の時刻へ変換",
       "heading": "UTC変換",
       "description": "UTC日時を入力して、世界各都市のローカル時刻へ変換します。",
-      "backToHome": "ホームへ戻る",
       "utcDateTime": "UTC 日時",
       "utcHint": "入力値は UTC として解釈されます。",
-      "invalidDatetime": "日時の形式が正しくありません"
+      "invalidDatetime": "日時の形式が正しくありません",
+      "backToWorldClock": "世界時計へ戻る"
     },
     "timer": {
       "title": "オンラインタイマー | カウントダウン",
       "heading": "タイマー",
-      "description": "開始、一時停止、再開に対応したシンプルなカウントダウンタイマーです。",
-      "backToHome": "ホームへ戻る"
+      "description": "開始、一時停止、再開に対応したシンプルなカウントダウンタイマーです。"
     },
     "stopwatch": {
       "title": "オンラインストップウォッチ | 経過時間を計測",
       "heading": "ストップウォッチ",
-      "description": "開始、一時停止、再開、リセットに対応したシンプルなオンラインストップウォッチです。",
-      "backToHome": "ホームへ戻る"
+      "description": "開始、一時停止、再開、リセットに対応したシンプルなオンラインストップウォッチです。"
     },
     "timeInCity": {
       "title": "{city}の現在時刻 | デジタル時計",
@@ -124,17 +135,56 @@
       "backToWorldClock": "世界時計へ戻る"
     },
     "privacy": {
-      "title": "プライバシーポリシー | 時計アプリ",
+      "title": "プライバシーポリシー",
       "heading": "プライバシーポリシー",
       "description": "このアプリが扱う情報について。",
       "backToHome": "ホームへ戻る",
       "noAccount": "アカウント登録はなく、名前やメールアドレスなどの個人情報は集めていません。",
-      "local": "カラーテーマ、タイマーの状態、完了音のオン／オフは、お使いの端末のブラウザ（localStorage）にだけ保存します。外部には送りません。",
+      "local": "カラーテーマや表示の設定、タイマーの状態と名前、選んだ都市は、お使いの端末のブラウザ（localStorage）にだけ保存します。外部には送りません。",
       "nativeApp": "iPhone・iPad 版アプリは、すべての機能が端末の中だけで動きます。下に書いた読み込み速度の送信とアクセスログは Web 版だけのもので、アプリからは何も送りません。",
       "vitals": "表示速度を改善するため、ページの読み込み速度などの数値（Web Vitals）と、どの画面かの種類だけを送っています。個人を特定できる情報や Cookie は使いません。",
       "hosting": "サイトをホスティングしている Vercel が、通常の運用のためにアクセスログ（IP アドレスなど）を記録することがあります。",
       "contact": "お問い合わせは GitHub の Issues からどうぞ。",
       "updated": "最終更新：2026年12月25日"
     }
+  },
+  "navigation": {
+    "label": "メインメニュー",
+    "clock": "時計"
+  },
+  "clock": {
+    "showTimeOnly": "時刻だけを表示",
+    "showEverything": "すべて表示"
+  },
+  "settings": {
+    "title": "設定",
+    "close": "閉じる",
+    "appearance": "外観",
+    "system": "自動",
+    "light": "ライト",
+    "dark": "ダーク",
+    "timeFormat": "時刻の表示",
+    "hour24": "24時間",
+    "hour12": "12時間",
+    "showSeconds": "秒を表示"
+  },
+  "cities": {
+    "add": "都市を追加",
+    "edit": "編集",
+    "done": "完了",
+    "search": "都市を検索",
+    "noResults": "見つかりませんでした。英語名や近くの大きな都市でも試してください。",
+    "empty": "都市を追加すると、ここに時刻が並びます。",
+    "remove": "{city}を削除",
+    "moveUp": "{city}を上へ",
+    "moveDown": "{city}を下へ",
+    "chooseTime": "時刻を動かして比べる",
+    "backToNow": "今に戻る",
+    "now": "現在",
+    "yesterday": "昨日",
+    "tomorrow": "明日",
+    "sameTime": "時差なし",
+    "difference": "{difference}時間",
+    "others": "ほかの都市"
   }
 }

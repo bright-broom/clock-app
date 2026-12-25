@@ -20,17 +20,17 @@ export function CityTimeCard({ locale, timeZone }: Props) {
     : t('loading')
 
   return (
-    <div className="rounded-xl border border-border p-6 text-center sm:p-12">
+    <div className="py-6 [container-type:inline-size]">
       <p
-        className="font-mono text-[clamp(2.2rem,9vw,4rem)] leading-none text-foreground"
+        className="text-[min(24cqi,9rem)] font-extralight leading-none tracking-tighter text-foreground"
         role="timer"
         aria-label={now ? `${t('currentTime')} ${time}` : t('loading')}
         aria-live="off"
       >
         {time}
       </p>
-      <p className="mt-3 text-sm text-foreground-muted">{date}</p>
-      <p className="mt-2 text-xs text-foreground-muted">{timeZone}</p>
+      <p className="mt-4 text-foreground">{date}</p>
+      <p className="mt-1 text-sm text-foreground-muted">{timeZone}</p>
     </div>
   )
 }

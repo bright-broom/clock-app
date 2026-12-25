@@ -62,7 +62,10 @@ function dispatch(action: StopwatchAction) {
   const changed = next !== state
 
   if (changed) {
-    if (isNativeApp && state.status !== next.status) {
+    if (
+      isNativeApp &&
+      (state.status !== next.status || state.laps !== next.laps)
+    ) {
       writeStoredStopwatch(next)
     }
     state = next
@@ -144,12 +147,14 @@ export type StopwatchActions = {
   start: () => void
   pause: () => void
   reset: () => void
+  lap: () => void
 }
 
 const actions: StopwatchActions = {
   start: () => dispatch({ type: 'start', now: now() }),
   pause: () => dispatch({ type: 'pause', now: now() }),
   reset: () => dispatch({ type: 'reset' }),
+  lap: () => dispatch({ type: 'lap', now: now() }),
 }
 
 export function useStopwatch(): {

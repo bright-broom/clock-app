@@ -2,9 +2,7 @@
   "metadata": {
     "title": "Online-Digitaluhr | Lokale Uhrzeit in Echtzeit",
     "description": "Eine minimalistische Online-Digitaluhr, die jede Sekunde aktualisiert wird. Prüfen Sie die lokale Uhrzeit sofort in mehreren Sprachen.",
-    "appName": "Clock App",
-    "siteName": "Clock App",
-    "ogImageAlt": "Vorschaubild der Clock App mit digitaler Uhrzeit",
+    "ogImageAlt": "Vorschaubild einer Uhr mit digitaler Uhrzeit",
     "keywords": "online uhr,digitaluhr,lokale uhrzeit,aktuelle uhrzeit,echtzeit uhr"
   },
   "time": {
@@ -34,7 +32,22 @@
       "paused": "Timer pausiert",
       "completed": "Timer beendet"
     },
-    "notificationsOff": "Mitteilungen sind deaktiviert. Die App kann dich daher nicht benachrichtigen, wenn sie geschlossen ist. Aktiviere sie in den Einstellungen."
+    "notificationsOff": "Mitteilungen sind deaktiviert. Die App kann dich daher nicht benachrichtigen, wenn sie geschlossen ist. Aktiviere sie in den Einstellungen.",
+    "name": "Name",
+    "defaultName": "Timer {number}",
+    "endsAt": "Endet um {time}",
+    "addMinute": "+1 Min.",
+    "add": "Timer hinzufügen",
+    "remove": "{name} löschen",
+    "others": "Weitere Timer",
+    "mode": "Art",
+    "countdown": "Countdown",
+    "cycle": "Fokus und Pause",
+    "focus": "Fokus",
+    "rest": "Pause",
+    "rounds": "Runden",
+    "phase": "{phase} {round}/{rounds}",
+    "done": "Fertig"
   },
   "stopwatch": {
     "label": "Stoppuhr",
@@ -47,7 +60,12 @@
       "idle": "Stoppuhr zurückgesetzt",
       "running": "Stoppuhr gestartet",
       "paused": "Stoppuhr pausiert"
-    }
+    },
+    "lap": "Runde",
+    "laps": "Runden",
+    "lapNumber": "Runde {number}",
+    "fastest": "Schnellste",
+    "slowest": "Langsamste"
   },
   "date": {
     "todaysDate": "Heutiges Datum"
@@ -89,29 +107,26 @@
     "worldClock": {
       "title": "Weltuhr | Live-Uhrzeit nach Stadt",
       "heading": "Weltuhr",
-      "description": "Sehen Sie die lokale Live-Uhrzeit in wichtigen Städten weltweit.",
-      "backToHome": "Zurück zur Startseite"
+      "description": "Sehen Sie die lokale Live-Uhrzeit in wichtigen Städten weltweit."
     },
     "utcConverter": {
       "title": "UTC-Konverter | UTC in lokale Zeit",
       "heading": "UTC-Konverter",
       "description": "Konvertieren Sie UTC-Datum und -Zeit in lokale Zeiten globaler Städte.",
-      "backToHome": "Zurück zur Startseite",
       "utcDateTime": "UTC Datum und Uhrzeit",
       "utcHint": "Der eingegebene Wert wird als UTC interpretiert.",
-      "invalidDatetime": "Ungültiger Datums-/Zeitwert"
+      "invalidDatetime": "Ungültiger Datums-/Zeitwert",
+      "backToWorldClock": "Zurück zur Weltuhr"
     },
     "timer": {
       "title": "Online-Timer | Countdown",
       "heading": "Timer",
-      "description": "Ein Countdown-Timer mit Start-, Pause-, Fortsetzen- und Zurücksetzen-Steuerung.",
-      "backToHome": "Zurück zur Startseite"
+      "description": "Ein Countdown-Timer mit Start-, Pause-, Fortsetzen- und Zurücksetzen-Steuerung."
     },
     "stopwatch": {
       "title": "Online-Stoppuhr | Verstrichene Zeit messen",
       "heading": "Stoppuhr",
-      "description": "Eine Online-Stoppuhr mit Start-, Pause-, Fortsetzen- und Zurücksetzen-Steuerung.",
-      "backToHome": "Zurück zur Startseite"
+      "description": "Eine Online-Stoppuhr mit Start-, Pause-, Fortsetzen- und Zurücksetzen-Steuerung."
     },
     "timeInCity": {
       "title": "Aktuelle Uhrzeit in {city} | Digitaluhr",
@@ -120,12 +135,12 @@
       "backToWorldClock": "Zurück zur Weltuhr"
     },
     "privacy": {
-      "title": "Datenschutz | Uhr-App",
+      "title": "Datenschutz",
       "heading": "Datenschutz",
       "description": "Welche Informationen diese App verarbeitet.",
       "backToHome": "Zur Startseite",
       "noAccount": "Es gibt keine Konten, und die App erhebt keine personenbezogenen Daten wie Name oder E-Mail-Adresse.",
-      "local": "Farbschema, Timer-Status und die Einstellung für den Alarmton werden nur in deinem Browser (localStorage) auf deinem Gerät gespeichert. Sie werden nirgendwohin gesendet.",
+      "local": "Anzeigeeinstellungen, Timer mit ihren Namen und ausgewählte Städte werden nur in deinem Browser (localStorage) auf deinem Gerät gespeichert. Sie werden nirgendwohin gesendet.",
       "nativeApp": "Die App für iPhone und iPad läuft vollständig auf deinem Gerät. Die unten beschriebenen Leistungswerte und Zugriffsprotokolle betreffen nur die Web-Version; die App sendet nichts.",
       "vitals": "Um die Ladezeit zu verbessern, sendet die App Leistungswerte der Seite (Web Vitals) zusammen mit der Art des angezeigten Bildschirms. Es werden keine persönlichen Kennungen und keine Cookies verwendet.",
       "hosting": "Vercel, der Hoster der Website, kann im normalen Betrieb Zugriffsprotokolle (z. B. IP-Adressen) speichern.",
@@ -133,8 +148,43 @@
       "updated": "Zuletzt aktualisiert: 25. Dezember 2026"
     }
   },
-  "menu": {
-    "open": "Menü öffnen",
-    "close": "Menü schließen"
+  "navigation": {
+    "label": "Hauptmenü",
+    "clock": "Uhr"
+  },
+  "clock": {
+    "showTimeOnly": "Nur die Uhrzeit anzeigen",
+    "showEverything": "Alles anzeigen"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "close": "Schließen",
+    "appearance": "Erscheinungsbild",
+    "system": "Automatisch",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "timeFormat": "Zeitformat",
+    "hour24": "24 Stunden",
+    "hour12": "12 Stunden",
+    "showSeconds": "Sekunden anzeigen"
+  },
+  "cities": {
+    "add": "Stadt hinzufügen",
+    "edit": "Bearbeiten",
+    "done": "Fertig",
+    "search": "Städte suchen",
+    "noResults": "Keine Treffer. Versuche es mit einer größeren Stadt in der Nähe.",
+    "empty": "Hier erscheint die Uhrzeit der hinzugefügten Städte.",
+    "remove": "{city} entfernen",
+    "moveUp": "{city} nach oben",
+    "moveDown": "{city} nach unten",
+    "chooseTime": "Schieben, um Zeiten zu vergleichen",
+    "backToNow": "Zurück zu jetzt",
+    "now": "Jetzt",
+    "yesterday": "Gestern",
+    "tomorrow": "Morgen",
+    "sameTime": "Gleiche Zeit",
+    "difference": "{difference} Std.",
+    "others": "Weitere Städte"
   }
 }

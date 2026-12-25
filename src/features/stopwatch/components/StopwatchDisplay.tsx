@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 
 import {
+  formatElapsed,
   toStopwatchParts,
   type StopwatchStatus,
 } from '../model/stopwatchMachine'
@@ -15,7 +16,8 @@ type Props = {
 export function StopwatchDisplay({ elapsedMs, status }: Props) {
   const t = useTranslations('stopwatch')
   const { hours, minutes, seconds, tenths } = toStopwatchParts(elapsedMs)
-  const ringClass =
+  const text = formatElapsed(elapsedMs)
+  const lineClass =
     status === 'running'
       ? 'border-status-running'
       : status === 'paused'
@@ -23,33 +25,20 @@ export function StopwatchDisplay({ elapsedMs, status }: Props) {
         : 'border-border'
 
   return (
-    <div
-      className={`relative mx-auto grid aspect-square w-[min(76vw,48svh,23rem,100%)] place-items-center rounded-full border-2 transition-colors [container-type:inline-size] motion-reduce:transition-none ${ringClass}`}
-      data-status={status}
-      data-stopwatch-dial
-    >
-      <div className="grid h-full w-full place-items-center">
-        <p
-          className="font-mono text-[clamp(1.75rem,14cqi,3.75rem)] font-extralight leading-none tracking-tight text-foreground"
-          role="timer"
-          aria-live="off"
-          aria-label={t('elapsedLabel', {
-            hours,
-            minutes,
-            seconds,
-            tenths,
-          })}
-        >
-          <span>{hours}</span>
-          <span className="mx-[0.05em] text-foreground-muted">:</span>
-          <span>{minutes}</span>
-          <span className="mx-[0.05em] text-foreground-muted">:</span>
-          <span>{seconds}</span>
-          <span className="ml-[0.08em] text-[0.4em] text-foreground-muted">
-            .{tenths}
-          </span>
-        </p>
-      </div>
+    <div className="w-full [container-type:inline-size]" data-status={status}>
+      <p
+        className="timer-value whitespace-nowrap font-extralight leading-none tracking-tighter text-foreground"
+        data-long={hours !== '00' || undefined}
+        role="timer"
+        aria-live="off"
+        aria-label={t('elapsedLabel', { hours, minutes, seconds, tenths })}
+      >
+        <span>{text.slice(0, -2)}</span>
+        <span className="text-[0.46em] text-foreground-muted">
+          {text.slice(-2)}
+        </span>
+      </p>
+      <div className={`mt-4 border-t-[3px] ${lineClass}`} data-stopwatch-line />
     </div>
   )
 }

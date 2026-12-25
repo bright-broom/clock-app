@@ -37,12 +37,7 @@ export default async function WorldClockPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'seoPages.worldClock' })
 
   return (
-    <ToolPageShell
-      backHref={`/${locale}`}
-      backLabel={t('backToHome')}
-      heading={t('heading')}
-      description={t('description')}
-    >
+    <ToolPageShell heading={t('heading')}>
       <WorldClockList locale={locale} />
     </ToolPageShell>
   )
