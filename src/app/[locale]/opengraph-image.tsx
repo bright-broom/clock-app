@@ -1,6 +1,14 @@
 import { ImageResponse } from 'next/og'
 
+import { locales } from '@/lib'
+
 import { ClockGlyph } from '../ClockGlyph'
+
+export const dynamic = 'force-static'
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }))
+}
 
 export const size = {
   width: 1200,

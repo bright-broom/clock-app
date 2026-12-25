@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from 'react'
 
+import { isNativeApp } from '@/lib/native'
+
 import {
   createStopwatchState,
   nextStopwatchTickDelay,
@@ -9,8 +11,10 @@ import {
   type StopwatchAction,
   type StopwatchState,
 } from './stopwatchMachine'
+import { readStoredStopwatch, writeStoredStopwatch } from './stopwatchStorage'
 
-// Survives route changes; a full reload resets it (not persisted on purpose).
+// Survives route changes. On the web a full reload resets it on purpose; the
+// iOS app saves it because the system may end a backgrounded app at any time.
 
 const initialState = createStopwatchState()
 
@@ -18,8 +22,12 @@ let state: StopwatchState = initialState
 let listeners = new Set<() => void>()
 let timeoutId: ReturnType<typeof setTimeout> | null = null
 let listening = false
+let hydrated = false
 
 function now(): number {
+  // performance.now() can stop while an iPhone sleeps and restarts with the app.
+  if (isNativeApp) return Date.now()
+
   return globalThis.performance?.now() ?? Date.now()
 }
 
@@ -54,6 +62,9 @@ function dispatch(action: StopwatchAction) {
   const changed = next !== state
 
   if (changed) {
+    if (isNativeApp && state.status !== next.status) {
+      writeStoredStopwatch(next)
+    }
     state = next
   }
 
@@ -103,6 +114,10 @@ function subscribe(listener: () => void): () => void {
   listeners.add(listener)
 
   if (isFirst) {
+    if (isNativeApp && !hydrated) {
+      state = readStoredStopwatch(now()) ?? state
+    }
+    hydrated = true
     addEventListeners()
     dispatch({ type: 'sync', now: now() })
   }
@@ -155,4 +170,5 @@ export function __resetStopwatchStore() {
   removeEventListeners()
   listeners = new Set()
   state = initialState
+  hydrated = false
 }

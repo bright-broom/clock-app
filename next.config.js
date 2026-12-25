@@ -45,6 +45,18 @@ const securityHeaders = [
     : []),
 ]
 
+// The iOS app ships the pages as static files. Limiting pageExtensions to tsx
+// leaves out what only a server can run: proxy, API route, sitemap, robots.
+const iosAppConfig =
+  process.env.NEXT_PUBLIC_APP_TARGET === 'ios'
+    ? {
+        output: 'export',
+        pageExtensions: ['tsx'],
+        trailingSlash: true,
+        headers: undefined,
+      }
+    : {}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -53,9 +65,6 @@ const nextConfig = {
     // Keep structured platform logs and error diagnostics in production while
     // still removing incidental debug output from client bundles.
     removeConsole: isProduction ? { exclude: ['error', 'info'] } : false,
-  },
-  experimental: {
-    optimizeCss: true,
   },
   async headers() {
     return [
@@ -75,6 +84,7 @@ const nextConfig = {
       },
     ]
   },
+  ...iosAppConfig,
 }
 
 module.exports = withNextIntl(nextConfig)

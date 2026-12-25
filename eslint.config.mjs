@@ -122,6 +122,8 @@ export default defineConfig([
     '.next/**',
     'build/**',
     'coverage/**',
+    'ios/**',
+    'out/**',
     'next-env.d.ts',
     'next.config.js',
     'src/types/next-intl.d.ts',

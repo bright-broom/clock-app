@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og'
 
 import { ClockGlyph } from './ClockGlyph'
 
+export const dynamic = 'force-static'
 export const size = {
   width: 32,
   height: 32,

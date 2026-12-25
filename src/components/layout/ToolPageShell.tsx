@@ -26,10 +26,10 @@ export function ToolPageShell({
   const isFocused = layout === 'focused'
 
   return (
-    <main className="relative min-h-[100svh] overflow-x-clip bg-background">
+    <main className="min-h-screen-safe relative overflow-x-clip bg-background">
       <HomeUtilityMenu />
 
-      <section className="mx-auto flex min-h-[100svh] w-full max-w-7xl items-start px-4 pb-6 pt-20 sm:px-6 lg:items-center lg:py-24">
+      <section className="min-h-screen-safe mx-auto flex w-full max-w-7xl items-start px-4 pb-6 pt-20 sm:px-6 lg:items-center lg:py-24">
         <div
           className={`${isFocused ? 'mx-auto max-w-5xl' : 'xl:grid xl:grid-cols-[1fr_2fr]'} w-full overflow-hidden rounded-2xl border border-border`}
           data-layout={isFocused ? 'focused-shell' : 'split-shell'}

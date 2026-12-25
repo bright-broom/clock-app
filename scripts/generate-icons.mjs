@@ -1,4 +1,4 @@
-// Generates the PWA / store icons in public/icons from one SVG.
+// Generates the PWA / store icons and the iOS icon and splash from one SVG.
 // Run: node scripts/generate-icons.mjs
 import { mkdirSync, writeFileSync } from 'node:fs'
 
@@ -40,4 +40,32 @@ for (const { file, size, ...options } of targets) {
     .toBuffer()
   writeFileSync(new URL(file, outDir), png)
   console.log(`wrote public/icons/${file}`)
+}
+
+const iosAssets = new URL('../ios/App/App/Assets.xcassets/', import.meta.url)
+const iosTargets = [
+  {
+    file: 'AppIcon.appiconset/AppIcon-512@2x.png',
+    size: 1024,
+    glyphScale: 0.66,
+  },
+  ...['', '-1', '-2'].map((suffix) => ({
+    file: `Splash.imageset/splash-2732x2732${suffix}.png`,
+    size: 2732,
+    glyphScale: 0.08,
+  })),
+]
+
+for (const { file, size, glyphScale } of iosTargets) {
+  // The App Store rejects icons with an alpha channel.
+  const png = await sharp(Buffer.from(svg({ rounded: false, glyphScale })), {
+    density: (72 * size) / 512,
+  })
+    .resize(size, size)
+    .flatten({ background: '#000' })
+    .removeAlpha()
+    .png()
+    .toBuffer()
+  writeFileSync(new URL(file, iosAssets), png)
+  console.log(`wrote ios ${file}`)
 }

@@ -33,7 +33,8 @@
       "running": "Temporizador iniciado",
       "paused": "Temporizador pausado",
       "completed": "Temporizador concluído"
-    }
+    },
+    "notificationsOff": "As notificações estão desativadas, então o app não pode avisar quando está fechado. Ative-as nos Ajustes."
   },
   "stopwatch": {
     "label": "Cronômetro",
@@ -125,10 +126,11 @@
       "backToHome": "Voltar ao início",
       "noAccount": "Não há contas, e o app não coleta dados pessoais como seu nome ou e-mail.",
       "local": "O tema de cores, o estado do timer e a configuração do som de alarme ficam salvos apenas no seu navegador (localStorage), no seu dispositivo. Nada disso é enviado para fora.",
+      "nativeApp": "O app para iPhone e iPad funciona inteiramente no seu dispositivo. Os números de desempenho e os registros de acesso descritos abaixo valem apenas para a versão web; o app não envia nada.",
       "vitals": "Para melhorar a velocidade de carregamento, o app envia números de desempenho da página (Web Vitals) junto com o tipo de tela exibida. Não são usados identificadores pessoais nem cookies.",
       "hosting": "A Vercel, que hospeda o site, pode manter registros de acesso (como endereços IP) como parte da operação normal.",
       "contact": "Dúvidas? Abra uma issue no GitHub.",
-      "updated": "Última atualização: 7 de dezembro de 2026"
+      "updated": "Última atualização: 25 de dezembro de 2026"
     }
   },
   "menu": {
