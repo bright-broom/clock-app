@@ -1,3 +1,5 @@
+import { toScriptLiteral } from './scriptLiteral'
+
 export const COLOR_THEMES = ['minimal', 'corpit'] as const
 
 export type ColorTheme = (typeof COLOR_THEMES)[number]
@@ -19,16 +21,6 @@ export function nextColorTheme(theme: ColorTheme): ColorTheme {
     COLOR_THEMES[(currentIndex + 1) % COLOR_THEMES.length] ??
     DEFAULT_COLOR_THEME
   )
-}
-
-// Escape </script>, <!-- and U+2028/2029 for inline <script>.
-function toScriptLiteral(value: unknown): string {
-  return JSON.stringify(value)
-    .replace(/</g, '\\u003c')
-    .replace(/>/g, '\\u003e')
-    .replace(/&/g, '\\u0026')
-    .replace(/\u2028/g, '\\u2028')
-    .replace(/\u2029/g, '\\u2029')
 }
 
 const serializedStorageKey = toScriptLiteral(COLOR_THEME_STORAGE_KEY)

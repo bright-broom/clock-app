@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Hanken_Grotesk } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 
+import { TabBar } from '@/components/layout/TabBar'
+import { APPEARANCE_BOOTSTRAP_SCRIPT } from '@/components/theme/model/appearance'
 import {
   COLOR_THEME_BOOTSTRAP_SCRIPT,
   DEFAULT_COLOR_THEME,
@@ -11,6 +13,7 @@ import {
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { TimerNotification, TimerRuntime } from '@/features/timer'
 import { isLocale, locales, type Locale } from '@/lib'
+import { appNames } from '@/lib/appName'
 import { isNativeApp } from '@/lib/native'
 import { ServiceWorkerRegistration } from '@/lib/pwa'
 import { createLocalizedAlternates } from '@/lib/seo'
@@ -20,11 +23,12 @@ import { WebVitals } from '@/lib/web-vitals'
 import '@/components/theme/theme.css'
 import '../globals.css'
 
-const inter = Inter({
+// Its digits are all one width, so a ticking clock doesn't shift.
+const hanken = Hanken_Grotesk({
   subsets: ['latin'],
   display: 'swap',
   preload: true,
-  variable: '--font-inter',
+  variable: '--font-hanken',
 })
 
 type Props = {
@@ -73,10 +77,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   return {
     metadataBase: new URL(siteUrl),
-    applicationName: t('appName'),
+    applicationName: appNames[locale],
     title: {
       default: t('title'),
-      template: `%s | ${t('appName')}`,
+      template: `%s | ${appNames[locale]}`,
     },
     description: t('description'),
     keywords,
@@ -96,7 +100,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: t('title'),
       description: t('description'),
       url: `/${locale}`,
-      siteName: t('siteName'),
+      siteName: appNames[locale],
       locale: ogLocale,
       alternateLocale,
       type: 'website',
@@ -122,7 +126,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#000000',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f3f5f4' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f1315' },
+  ],
   ...(isNativeApp ? { viewportFit: 'cover' } : {}),
 }
 
@@ -141,16 +148,18 @@ export default async function RootLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
-      className={inter.variable}
+      className={hanken.variable}
       data-color-theme={DEFAULT_COLOR_THEME}
       suppressHydrationWarning
     >
       <head>
         <script
-          dangerouslySetInnerHTML={{ __html: COLOR_THEME_BOOTSTRAP_SCRIPT }}
+          dangerouslySetInnerHTML={{
+            __html: `${COLOR_THEME_BOOTSTRAP_SCRIPT};${APPEARANCE_BOOTSTRAP_SCRIPT}`,
+          }}
         />
       </head>
-      <body className={inter.className}>
+      <body className={hanken.className}>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <TimerRuntime />
@@ -163,6 +172,7 @@ export default async function RootLayout({ children, params }: Props) {
               </>
             )}
             {children}
+            <TabBar />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

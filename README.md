@@ -6,11 +6,12 @@ Next.js で作った時計アプリです。時計のほかにタイマー、ス
 
 ## 機能
 
-- 現在時刻と日付
-- タイマー（完了音あり）
-- ストップウォッチ
-- 世界時計、都市ごとの時刻ページ
+- 現在時刻と日付（12/24 時間、秒の表示を選べる。タップすると時刻だけになる）
+- タイマー（名前を付けて 8 個まで同時に動かせる。集中と休憩の繰り返し、完了音あり）
+- ストップウォッチ（ラップ、最速と最遅の表示）
+- 世界時計（都市の検索・追加・並べ替え、時刻を動かして比較）、都市ごとの時刻ページ
 - UTC から各都市の時刻への変換
+- ライト／ダーク（端末の設定に合わせるか、固定）
 - 7 言語対応（日本語・英語・ドイツ語・スペイン語・フランス語・ヒンディー語・ポルトガル語）
 
 ### 画面の構成
@@ -20,11 +21,11 @@ flowchart LR
   home["/ja<br/>時計"] --> timer["/ja/timer<br/>タイマー"]
   home --> sw["/ja/stopwatch<br/>ストップウォッチ"]
   home --> wc["/ja/world-clock<br/>世界時計"]
-  home --> utc["/ja/utc-converter<br/>UTC 変換"]
+  wc --> utc["/ja/utc-converter<br/>UTC 変換"]
   wc --> city["/ja/time-in/tokyo など<br/>都市ごとの時刻"]
 ```
 
-URL の先頭は言語（`ja` / `en` / `de` / `es` / `fr` / `hi` / `pt`）です。右上のメニューから各画面に移れます。
+URL の先頭は言語（`ja` / `en` / `de` / `es` / `fr` / `hi` / `pt`）です。下（広い画面では上）のタブで各画面に移れます。
 
 ### タイマーの動き
 
@@ -33,6 +34,7 @@ stateDiagram-v2
   [*] --> idle
   idle --> running: 開始
   running --> paused: 一時停止
+  running --> running: ＋1分
   paused --> running: 再開
   running --> completed: 0 になった
   completed --> running: 開始（最初から）

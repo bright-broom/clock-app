@@ -1,19 +1,21 @@
 import type { MetadataRoute } from 'next'
 
+import { appNames } from '@/lib/appName'
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     // Fixed id so the installed app (and the Store package) keeps its identity
     // even if the deploy domain changes.
     id: '/',
-    name: 'Clock App',
+    name: appNames.en,
     short_name: 'Clock',
     description:
       'Clock, timer, stopwatch, world clock and UTC converter in one simple app.',
     start_url: '/',
     scope: '/',
     display: 'standalone',
-    background_color: '#000000',
-    theme_color: '#000000',
+    background_color: '#0f1315',
+    theme_color: '#0f1315',
     lang: 'ja',
     dir: 'ltr',
     icons: [

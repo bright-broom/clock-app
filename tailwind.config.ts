@@ -5,6 +5,10 @@ const config: Config = {
   darkMode: 'class',
   theme: {
     extend: {
+      screens: {
+        // A phone on its side: every row of height counts.
+        short: { raw: '(orientation: landscape) and (max-height: 500px)' },
+      },
       colors: {
         background: {
           DEFAULT: 'hsl(var(--color-bg-primary))',
@@ -30,6 +34,8 @@ const config: Config = {
         ring: {
           DEFAULT: 'hsl(var(--color-ring))',
         },
+        now: 'hsl(var(--color-now))',
+        level: 'hsl(var(--color-level))',
         status: {
           running: 'hsl(var(--color-status-running))',
         },

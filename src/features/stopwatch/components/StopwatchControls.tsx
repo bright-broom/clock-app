@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl'
 import type { StopwatchStatus } from '../model/stopwatchMachine'
 
 type Props = {
+  canLap: boolean
+  onLap: () => void
   onPause: () => void
   onReset: () => void
   onStart: () => void
@@ -12,6 +14,8 @@ type Props = {
 }
 
 export function StopwatchControls({
+  canLap,
+  onLap,
   onPause,
   onReset,
   onStart,
@@ -19,28 +23,38 @@ export function StopwatchControls({
 }: Props) {
   const t = useTranslations('stopwatch')
   const isRunning = status === 'running'
-  const primaryLabel = isRunning
-    ? t('pause')
-    : status === 'paused'
-      ? t('resume')
-      : t('start')
 
   return (
-    <div className="mx-auto mt-6 grid w-full max-w-sm grid-cols-2 gap-2">
+    <div className="grid w-full grid-cols-2 gap-2">
+      {isRunning ? (
+        <button
+          type="button"
+          onClick={onLap}
+          disabled={!canLap}
+          className="button-secondary"
+        >
+          {t('lap')}
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={onReset}
+          disabled={status === 'idle'}
+          className="button-secondary"
+        >
+          {t('reset')}
+        </button>
+      )}
       <button
         type="button"
         onClick={isRunning ? onPause : onStart}
-        className="min-h-[44px] w-full touch-manipulation rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="button-primary"
       >
-        {primaryLabel}
-      </button>
-      <button
-        type="button"
-        onClick={onReset}
-        disabled={status === 'idle'}
-        className="min-h-[44px] w-full touch-manipulation rounded-full border border-border px-4 text-sm font-semibold text-foreground-muted transition-colors hover:bg-background-overlay-strong hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-30"
-      >
-        {t('reset')}
+        {isRunning
+          ? t('pause')
+          : status === 'paused'
+            ? t('resume')
+            : t('start')}
       </button>
     </div>
   )

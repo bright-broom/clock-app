@@ -1,6 +1,7 @@
 import { act, render, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { __resetTimerList, timerListActions } from '../model/timerList'
 import { __resetTimerStore, useTimer } from '../model/useTimer'
 import { __resetTimerAlarmStore } from '../model/useTimerAlarm'
 
@@ -19,6 +20,7 @@ const NOW = new Date('2024-01-15T01:30:45.000Z').getTime()
 describe('TimerRuntime', () => {
   beforeEach(() => {
     __resetTimerStore()
+    __resetTimerList()
     __resetTimerAlarmStore()
     window.localStorage.clear()
     coordinator.request.mockClear()
@@ -28,6 +30,7 @@ describe('TimerRuntime', () => {
 
   afterEach(() => {
     __resetTimerStore()
+    __resetTimerList()
     __resetTimerAlarmStore()
     window.localStorage.clear()
     vi.useRealTimers()
@@ -48,10 +51,26 @@ describe('TimerRuntime', () => {
       await Promise.resolve()
     })
 
-    expect(coordinator.request).toHaveBeenCalledWith(`v1:${NOW + 1000}`)
+    expect(coordinator.request).toHaveBeenCalledWith(`v1:${NOW + 1000}`, 'main')
     expect(renderHook(() => useTimer()).result.current.state.status).toBe(
       'completed'
     )
+  })
+
+  it('rings once when focus turns to rest', async () => {
+    render(<TimerRuntime />)
+    const { result } = renderHook(() => useTimer())
+    act(() => timerListActions.startCycleMode('main'))
+    act(() => result.current.actions.start())
+    const endsAt = NOW + 115 * 60_000
+
+    await act(async () => {
+      vi.advanceTimersByTime(25 * 60_000 + 5000)
+      await Promise.resolve()
+    })
+
+    expect(coordinator.request).toHaveBeenCalledTimes(1)
+    expect(coordinator.request).toHaveBeenCalledWith(`v1:${endsAt}:1`, 'main')
   })
 
   it('does not replay an already completed persisted timer on mount', async () => {

@@ -4,7 +4,8 @@ import { useSyncExternalStore } from 'react'
 
 import { isNativeApp } from './isNativeApp'
 
-const TIMER_NOTIFICATION_ID = 1
+// Each timer owns a block of ids: one per bell in a focus/rest timer.
+const IDS_PER_TIMER = 64
 const SOUND_FILE = 'timer.wav'
 
 export type TimerNotification = {
@@ -12,6 +13,16 @@ export type TimerNotification = {
   body: string
   sound: boolean
   title: string
+}
+
+function notificationId(slot: number, index: number): number {
+  return slot * IDS_PER_TIMER + index + 1
+}
+
+function allNotifications(slot: number): { id: number }[] {
+  return Array.from({ length: IDS_PER_TIMER }, (_, index) => ({
+    id: notificationId(slot, index),
+  }))
 }
 
 let denied = false
@@ -33,43 +44,43 @@ function enqueue(task: () => Promise<void>): Promise<void> {
 }
 
 export function scheduleTimerNotification(
-  notification: TimerNotification
+  notification: TimerNotification | TimerNotification[],
+  slot = 0
 ): Promise<void> {
   return enqueue(async () => {
     const { LocalNotifications } =
       await import('@capacitor/local-notifications')
 
-    await LocalNotifications.cancel({
-      notifications: [{ id: TIMER_NOTIFICATION_ID }],
-    })
+    await LocalNotifications.cancel({ notifications: allNotifications(slot) })
 
     const { display } = await LocalNotifications.requestPermissions()
     setDenied(display === 'denied')
-    if (display !== 'granted' || notification.at <= Date.now()) return
+
+    const upcoming = [notification]
+      .flat()
+      .slice(0, IDS_PER_TIMER)
+      .filter(({ at }) => at > Date.now())
+    if (display !== 'granted' || upcoming.length === 0) return
 
     await LocalNotifications.schedule({
-      notifications: [
-        {
-          id: TIMER_NOTIFICATION_ID,
-          title: notification.title,
-          body: notification.body,
-          schedule: { at: new Date(notification.at) },
-          interruptionLevel: 'timeSensitive',
-          ...(notification.sound ? { sound: SOUND_FILE } : {}),
-        },
-      ],
+      notifications: upcoming.map(({ at, body, sound, title }, index) => ({
+        id: notificationId(slot, index),
+        title,
+        body,
+        schedule: { at: new Date(at) },
+        interruptionLevel: 'timeSensitive',
+        ...(sound ? { sound: SOUND_FILE } : {}),
+      })),
     })
   })
 }
 
-export function cancelTimerNotification(): Promise<void> {
+export function cancelTimerNotification(slot = 0): Promise<void> {
   return enqueue(async () => {
     const { LocalNotifications } =
       await import('@capacitor/local-notifications')
 
-    await LocalNotifications.cancel({
-      notifications: [{ id: TIMER_NOTIFICATION_ID }],
-    })
+    await LocalNotifications.cancel({ notifications: allNotifications(slot) })
     await LocalNotifications.removeAllDeliveredNotifications()
   })
 }

@@ -16,48 +16,6 @@ export function BackIcon(props: IconProps) {
   )
 }
 
-export function EarthIcon(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.7" />
-      <path
-        d="M3.9 12h16.2M12 3.5c2.2 2.4 3.4 5.4 3.4 8.5s-1.2 6.1-3.4 8.5m0-17c-2.2 2.4-3.4 5.4-3.4 8.5s1.2 6.1 3.4 8.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.92"
-      />
-    </svg>
-  )
-}
-
-export function MenuIcon(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <rect x="4.5" y="5" width="15" height="3" rx="1.5" fill="currentColor" />
-      <rect
-        x="4.5"
-        y="10.5"
-        width="15"
-        height="3"
-        rx="1.5"
-        fill="currentColor"
-        opacity="0.9"
-      />
-      <rect
-        x="4.5"
-        y="16"
-        width="15"
-        height="3"
-        rx="1.5"
-        fill="currentColor"
-        opacity="0.78"
-      />
-    </svg>
-  )
-}
-
 export function CloseIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
@@ -71,105 +29,160 @@ export function CloseIcon(props: IconProps) {
   )
 }
 
-export function PaletteIcon(props: IconProps) {
+export function ClockIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <path
-        d="M12 3.5a8.5 8.5 0 1 0 0 17h1.35a1.65 1.65 0 0 0 1.08-2.9 1.65 1.65 0 0 1 1.08-2.9H17a3.5 3.5 0 0 0 3.5-3.5A7.7 7.7 0 0 0 12 3.5Z"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="7.9" cy="10" r="1.15" fill="currentColor" />
-      <circle cx="10.5" cy="6.9" r="1.15" fill="currentColor" opacity="0.78" />
-      <circle cx="14.6" cy="7.2" r="1.15" fill="currentColor" opacity="0.58" />
-    </svg>
-  )
-}
-
-export function WorldClockIcon(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.7" />
-      <path
-        d="M3.9 12h16.2M12 3.5c2.2 2.4 3.4 5.4 3.4 8.5s-1.2 6.1-3.4 8.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        opacity="0.9"
-      />
-      <path
-        d="M12 12l3.2-2.2"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-      <circle cx="12" cy="12" r="1.2" fill="currentColor" />
-    </svg>
-  )
-}
-
-export function UtcConverterIcon(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <rect
-        x="4"
-        y="5"
-        width="7.5"
-        height="14"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.7"
-      />
-      <rect
-        x="12.5"
-        y="5"
-        width="7.5"
-        height="14"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.7"
-      />
-      <path
-        d="M8.1 12h7.8M12.7 9.2l3 2.8-3 2.8"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
     </svg>
   )
 }
 
 export function TimerIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <circle cx="12" cy="13" r="7.5" stroke="currentColor" strokeWidth="1.7" />
-      <path
-        d="M9 3h6M12 5.5V8m5.3-.8 1.4-1.4M12 13l2.6-2"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="12" cy="13" r="1.1" fill="currentColor" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9.5S8 16.5 8 21M16 3c0 5-8 5-8 9.5s8 4 8 8.5" />
     </svg>
   )
 }
 
 export function StopwatchIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <circle cx="12" cy="13" r="7.5" stroke="currentColor" strokeWidth="1.7" />
-      <path
-        d="M9 3h6M12 5.5V8m5.4-.6 1.3-1.3M12 13V9.5m0 3.5 2.8 1.8"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="12" cy="13" r="1.1" fill="currentColor" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <circle cx="12" cy="13.5" r="7.5" />
+      <path d="M12 13.5V9.5M10 3h4" />
+    </svg>
+  )
+}
+
+export function WorldClockIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c4 5 4 13 0 18M12 3c-4 5-4 13 0 18" />
+    </svg>
+  )
+}
+
+export function SettingsIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+      <circle cx="16" cy="7" r="2.75" />
+      <circle cx="8" cy="17" r="2.75" />
+    </svg>
+  )
+}
+
+export function PlusIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  )
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+  )
+}
+
+export function ChevronIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="m6 15 6-6 6 6" />
+    </svg>
+  )
+}
+
+export function ExpandIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />
     </svg>
   )
 }

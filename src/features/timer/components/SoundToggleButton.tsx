@@ -56,7 +56,7 @@ export function SoundToggleButton({ availability, enabled, onToggle }: Props) {
       data-state={enabled ? 'on' : 'off'}
       onClick={onToggle}
       title={label}
-      className={`relative inline-grid min-h-[44px] min-w-[44px] touch-manipulation place-items-center rounded-full border border-border transition-colors hover:border-foreground-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${enabled ? 'text-foreground' : 'text-foreground-muted'}`}
+      className={`relative inline-grid min-h-[44px] min-w-[44px] touch-manipulation place-items-center rounded-full bg-background-overlay transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${enabled ? 'text-foreground' : 'text-foreground-muted'}`}
     >
       <SoundStateIcon enabled={enabled} />
       {unavailable ? (

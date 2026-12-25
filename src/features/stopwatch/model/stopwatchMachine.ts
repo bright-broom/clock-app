@@ -7,15 +7,19 @@ export type StopwatchState = {
   status: StopwatchStatus
   elapsedMs: number
   startedAt: number | null
+  // Elapsed time at each lap press, oldest first. Absent until the first lap.
+  laps?: number[]
 }
 
 export type StopwatchAction =
   | { type: 'start'; now: number }
   | { type: 'pause'; now: number }
+  | { type: 'lap'; now: number }
   | { type: 'reset' }
   | { type: 'sync'; now: number }
 
 export const STOPWATCH_TICK_MS = 100
+export const MAX_LAPS = 99
 
 export type StopwatchParts = {
   hours: string
@@ -81,6 +85,18 @@ export function stopwatchReducer(
         : { ...advanced, status: 'paused', startedAt: null }
     }
 
+    case 'lap': {
+      if (state.status !== 'running') {
+        return state
+      }
+
+      const advanced = advanceRunning(state, action.now)
+      const laps = advanced.laps ?? []
+      return advanced.elapsedMs <= (laps.at(-1) ?? 0) || laps.length >= MAX_LAPS
+        ? advanced
+        : { ...advanced, laps: [...laps, advanced.elapsedMs] }
+    }
+
     case 'reset':
       return state.status === 'idle' && state.elapsedMs === 0
         ? state
@@ -112,4 +128,42 @@ export function toStopwatchParts(elapsedMs: number): StopwatchParts {
     seconds: String(Math.floor((totalTenths % 600) / 10)).padStart(2, '0'),
     tenths: String(totalTenths % 10),
   }
+}
+
+export type Lap = {
+  number: number
+  durationMs: number
+  mark: 'fastest' | 'slowest' | null
+}
+
+// Newest first. Fastest and slowest only mean something from three laps on.
+export function toLaps(splits: number[]): Lap[] {
+  const durations = splits.map(
+    (split, index) => split - (splits[index - 1] ?? 0)
+  )
+  const fastest = Math.min(...durations)
+  const slowest = Math.max(...durations)
+  const comparable = durations.length >= 3 && fastest !== slowest
+
+  return durations
+    .map((durationMs, index) => ({
+      number: index + 1,
+      durationMs,
+      mark: !comparable
+        ? null
+        : durationMs === fastest
+          ? ('fastest' as const)
+          : durationMs === slowest
+            ? ('slowest' as const)
+            : null,
+    }))
+    .reverse()
+}
+
+// 0:01.1, 12:34.5, 1:02:03.4
+export function formatElapsed(elapsedMs: number): string {
+  const { hours, minutes, seconds, tenths } = toStopwatchParts(elapsedMs)
+  return hours === '00'
+    ? `${Number(minutes)}:${seconds}.${tenths}`
+    : `${Number(hours)}:${minutes}:${seconds}.${tenths}`
 }

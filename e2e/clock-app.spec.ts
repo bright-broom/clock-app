@@ -81,9 +81,9 @@ test('supports the timer lifecycle without hijacking a focused link', async ({
   await expect(page.getByText('タイマーを設定しました')).toHaveCount(0)
 
   await page.getByRole('button', { name: '1 分' }).click()
-  const backLink = page.getByRole('link', { name: 'ホームへ戻る' })
-  await backLink.focus()
-  await backLink.press('Space')
+  const homeLink = page.getByRole('link', { name: '時計', exact: true })
+  await homeLink.focus()
+  await homeLink.press('Space')
   await expect(page.getByRole('button', { name: '開始' })).toBeEnabled()
 
   await page.getByRole('button', { name: '開始' }).click()
@@ -151,8 +151,8 @@ test('preserves the current tool when switching languages', async ({
 }) => {
   await page.goto('/ja/timer')
 
-  await page.getByRole('button', { name: '言語: 日本語' }).click()
-  await page.getByRole('option', { name: /英語/ }).click()
+  await page.getByRole('button', { name: '設定' }).click()
+  await page.getByRole('combobox', { name: '言語' }).selectOption('en')
 
   await expect(page).toHaveURL(/\/en\/timer$/)
   await expect(page.getByRole('heading', { name: 'Timer' })).toBeVisible()
@@ -209,7 +209,7 @@ test('keeps the timer running away from its route and restores sound preference'
   await page.getByLabel('秒', { exact: true }).fill('2')
   await page.getByRole('button', { name: '開始' }).click()
 
-  await page.getByRole('link', { name: 'ホームへ戻る' }).click()
+  await page.getByRole('link', { name: '時計', exact: true }).click()
   await page.waitForTimeout(2200)
   expect(
     await page.evaluate(() => {
@@ -266,10 +266,7 @@ test('lays out wide tool pages side by side', async ({ page }) => {
 
   await page.goto('/ja/timer')
   const timerBounds = await page.evaluate(() => {
-    const dial = document.querySelector('.timer-dial')?.getBoundingClientRect()
-    const value = document
-      .querySelector('.timer-dial-value')
-      ?.getBoundingClientRect()
+    const value = document.querySelector('.timer-value')
     const display = document
       .querySelector('[data-timer-region="display"]')
       ?.getBoundingClientRect()
@@ -277,10 +274,12 @@ test('lays out wide tool pages side by side', async ({ page }) => {
       .querySelector('[data-timer-region="controls"]')
       ?.getBoundingClientRect()
 
-    return dial && value && display && controls
+    return value && display && controls
       ? {
-          dial: { left: dial.left, right: dial.right },
-          value: { left: value.left, right: value.right },
+          // the digits themselves, not the box they sit in
+          valueRight: value.getBoundingClientRect().left + value.scrollWidth,
+          valueLeft: value.getBoundingClientRect().left,
+          displayLeft: display.left,
           displayRight: display.right,
           controlsLeft: controls.left,
         }
@@ -288,11 +287,11 @@ test('lays out wide tool pages side by side', async ({ page }) => {
   })
 
   expect(timerBounds).not.toBeNull()
-  expect(timerBounds?.value.left).toBeGreaterThanOrEqual(
-    timerBounds?.dial.left ?? 0
+  expect(timerBounds?.valueLeft).toBeGreaterThanOrEqual(
+    timerBounds?.displayLeft ?? 0
   )
-  expect(timerBounds?.value.right).toBeLessThanOrEqual(
-    timerBounds?.dial.right ?? 0
+  expect(timerBounds?.valueRight).toBeLessThanOrEqual(
+    (timerBounds?.displayRight ?? 0) + 1
   )
   expect(timerBounds?.controlsLeft).toBeGreaterThanOrEqual(
     timerBounds?.displayRight ?? 0
@@ -304,16 +303,16 @@ test('switches and restores the CorpIT color theme', async ({ page }) => {
   await page.goto('/ja')
 
   const root = page.locator('html')
-  const switcher = page.locator('[data-color-theme-control]')
+  const settings = page.getByRole('button', { name: '設定' })
+  const dialog = page.getByRole('dialog', { name: '設定' })
   await expect(root).toHaveAttribute('data-color-theme', 'minimal')
-  await expect(switcher).toHaveAccessibleName(
-    'カラーテーマ：モノクロ。CorpITに変更'
-  )
 
-  await switcher.click()
+  await settings.click()
+  await dialog.getByRole('button', { name: 'CorpIT' }).click()
   await expect(root).toHaveAttribute('data-color-theme', 'corpit')
-  await expect(switcher).toHaveAccessibleName(
-    'カラーテーマ：CorpIT。モノクロに変更'
+  await expect(dialog.getByRole('button', { name: 'CorpIT' })).toHaveAttribute(
+    'aria-pressed',
+    'true'
   )
   expect(
     await page.evaluate(() => localStorage.getItem('clock-app:color-theme'))
@@ -322,9 +321,13 @@ test('switches and restores the CorpIT color theme', async ({ page }) => {
   await page.reload()
   await expect(root).toHaveAttribute('data-color-theme', 'corpit')
   await page.keyboard.press('Tab')
-  await expect(page.getByRole('button', { name: /カラーテーマ/ })).toBeFocused()
+  await expect(settings).toBeFocused()
   await page.keyboard.press('Enter')
+  await dialog.getByRole('button', { name: 'モノクロ' }).press('Enter')
   await expect(root).toHaveAttribute('data-color-theme', 'minimal')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(settings).toBeFocused()
   expect(errors).toEqual([])
 })
 
@@ -332,11 +335,13 @@ test('keeps the CorpIT stopwatch state indicator above 3:1 contrast', async ({
   page,
 }) => {
   await page.goto('/ja/stopwatch')
-  await page.locator('[data-color-theme-control]').click()
+  await page.getByRole('button', { name: '設定' }).click()
+  await page.getByRole('button', { name: 'CorpIT' }).click()
+  await page.keyboard.press('Escape')
   await page.getByRole('button', { name: '開始' }).click()
 
   const measureContrast = () =>
-    page.locator('[data-stopwatch-dial]').evaluate((dial) => {
+    page.locator('[data-stopwatch-line]').evaluate((dial) => {
       const parseColor = (value: string): [number, number, number, number] => {
         const parts = value.match(/[\d.]+/g)?.map(Number) ?? []
         return [parts[0] ?? 0, parts[1] ?? 0, parts[2] ?? 0, parts[3] ?? 1]
@@ -436,4 +441,106 @@ test('serves an installable manifest and a privacy page', async ({
   await expect(
     page.getByRole('heading', { name: 'プライバシーポリシー' })
   ).toBeVisible()
+})
+
+test('keeps every localized screen inside a 320px viewport', async ({
+  page,
+}) => {
+  test.slow()
+  await page.setViewportSize({ width: 320, height: 568 })
+
+  for (const locale of ['ja', 'en', 'es', 'pt', 'fr', 'de', 'hi']) {
+    for (const path of ['', '/timer', '/stopwatch', '/world-clock']) {
+      await page.goto(`/${locale}${path}`)
+      await expect(page.getByRole('timer').first()).toBeVisible()
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        locale + path
+      ).toBeLessThanOrEqual(320)
+    }
+  }
+})
+
+test('runs a named timer beside another one across a reload', async ({
+  page,
+}) => {
+  const errors = collectPageErrors(page)
+  await page.goto('/ja/timer')
+  await page.getByRole('textbox', { name: '名前' }).fill('パスタ')
+  await page.getByRole('button', { name: '開始' }).click()
+  await page.getByRole('button', { name: '＋1分' }).click()
+  await expect(page.getByRole('timer')).toHaveText(/^1[56]:\d\d$/)
+
+  await page.getByRole('button', { name: 'タイマーを追加' }).click()
+  await page.reload()
+  await page
+    .getByRole('list', { name: 'ほかのタイマー' })
+    .getByRole('button', { name: /パスタ/ })
+    .click()
+  await expect(page.getByRole('button', { name: '一時停止' })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('compares cities by dragging and keeps an added one', async ({ page }) => {
+  const errors = collectPageErrors(page)
+  await page.goto('/ja/world-clock')
+  await page.getByRole('button', { name: '都市を追加' }).click()
+  await page.getByRole('searchbox').fill('ホノルル')
+  await page.getByRole('button', { name: /ホノルル/ }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByText('ホノルル')).toBeVisible()
+
+  const band = page.locator('[data-day-band]').first()
+  const box = await band.boundingBox()
+  expect(box).not.toBeNull()
+  await page.mouse.move((box?.x ?? 0) + 10, (box?.y ?? 0) + 10)
+  await page.mouse.down()
+  await page.mouse.move(
+    (box?.x ?? 0) + (box?.width ?? 0) / 2,
+    (box?.y ?? 0) + 10,
+    { steps: 4 }
+  )
+  await page.mouse.up()
+  await expect(page.getByRole('slider')).toHaveValue('720')
+  await expect(page.getByRole('button', { name: '今に戻る' })).toBeVisible()
+
+  await page.reload()
+  await expect(page.getByText('ホノルル')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('shows only the time on tap', async ({ page }) => {
+  await page.goto('/ja')
+  await page.getByRole('button', { name: '時刻だけを表示' }).click()
+  await expect(page.getByRole('timer')).toBeVisible()
+  await expect(page.getByRole('navigation')).toBeHidden()
+  await page.getByRole('button', { name: 'すべて表示' }).click()
+  await expect(page.getByRole('navigation')).toBeVisible()
+})
+
+test('follows the system between light and dark', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/ja')
+  await expect(page.locator('html')).toHaveClass(/light/)
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(page.locator('html')).not.toHaveClass(/light/)
+})
+
+test('draws every lap bar to the same scale', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('/de/stopwatch')
+  await page.getByRole('button', { name: 'Starten' }).click()
+  for (const pause of [300, 700, 500]) {
+    await page.waitForTimeout(pause)
+    await page.getByRole('button', { name: 'Runde' }).click()
+  }
+
+  await expect(page.getByText('Langsamste')).toBeVisible()
+  const widths = await page
+    .locator('[data-lap-bar]')
+    .evaluateAll((bars) =>
+      bars.map((bar) => Math.round(bar.getBoundingClientRect().width))
+    )
+  expect(widths).toHaveLength(3)
+  expect(new Set(widths).size).toBe(1)
 })

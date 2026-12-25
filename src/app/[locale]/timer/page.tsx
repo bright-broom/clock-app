@@ -36,12 +36,7 @@ export default async function TimerPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'seoPages.timer' })
 
   return (
-    <ToolPageShell
-      backHref={`/${locale}`}
-      backLabel={t('backToHome')}
-      heading={t('heading')}
-      layout="focused"
-    >
+    <ToolPageShell heading={t('heading')} layout="focused">
       <Timer />
     </ToolPageShell>
   )

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const plugin = vi.hoisted(() => ({
   calls: [] as string[],
   display: 'granted',
-  scheduled: [] as { sound?: string; schedule: { at: Date } }[],
+  scheduled: [] as { id: number; sound?: string; schedule: { at: Date } }[],
 }))
 
 vi.mock('@capacitor/local-notifications', () => ({
@@ -48,6 +48,13 @@ describe('timer notification', () => {
     expect(plugin.scheduled).toHaveLength(1)
     expect(plugin.scheduled[0]?.schedule.at.getTime()).toBe(notification.at)
     expect(plugin.scheduled[0]?.sound).toBe('timer.wav')
+  })
+
+  it('gives every timer its own ids', async () => {
+    await scheduleTimerNotification([request(), request()], 0)
+    await scheduleTimerNotification(request(), 1)
+    const ids = plugin.scheduled.map(({ id }) => id)
+    expect(new Set(ids).size).toBe(3)
   })
 
   it('stays silent when the sound is off', async () => {

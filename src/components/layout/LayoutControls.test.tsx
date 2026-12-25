@@ -1,9 +1,11 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { __resetClockSettings } from '@/lib/settings/clockSettings'
 import { IntlWrapper } from '@/test'
 
-import { HomeUtilityMenu } from './HomeUtilityMenu'
+import { SettingsButton } from './SettingsButton'
+import { TabBar } from './TabBar'
 
 const navigation = vi.hoisted(() => ({
   pathname: '/ja',
@@ -15,105 +17,128 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: navigation.push }),
 }))
 
-describe('HomeUtilityMenu', () => {
-  beforeEach(() => {
-    window.localStorage.clear()
-    document.documentElement.dataset.colorTheme = 'minimal'
-  })
+beforeEach(() => {
+  navigation.pathname = '/ja'
+  navigation.push.mockClear()
+  window.localStorage.clear()
+  __resetClockSettings()
+  document.documentElement.dataset.colorTheme = 'minimal'
+  document.documentElement.classList.remove('light')
+})
 
-  it('exposes its expanded state and focuses the first tool', () => {
+describe('TabBar', () => {
+  function renderTabs(pathname: string) {
+    navigation.pathname = pathname
     render(
       <IntlWrapper locale="ja">
-        <HomeUtilityMenu />
+        <TabBar />
       </IntlWrapper>
     )
+  }
 
-    const trigger = screen.getByRole('button', { name: 'メニューを開く' })
-    fireEvent.click(trigger)
+  it('links every tool and marks the current one', () => {
+    renderTabs('/ja/timer')
 
-    expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('link', { name: 'タイマー' })).toHaveFocus()
-    expect(screen.getByRole('link', { name: 'タイマー' })).toHaveAttribute(
-      'href',
-      '/ja/timer'
+    const tabs = within(
+      screen.getByRole('navigation', { name: 'メインメニュー' })
+    ).getAllByRole('link')
+    expect(tabs.map((tab) => tab.getAttribute('href'))).toEqual([
+      '/ja',
+      '/ja/timer',
+      '/ja/stopwatch',
+      '/ja/world-clock',
+    ])
+    expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent(
+      'タイマー'
     )
-    expect(
-      screen.getByRole('link', { name: 'ストップウォッチ' })
-    ).toHaveAttribute('href', '/ja/stopwatch')
   })
 
-  it('closes on Escape and restores focus to the trigger', () => {
-    render(
-      <IntlWrapper locale="ja">
-        <HomeUtilityMenu />
-      </IntlWrapper>
+  it.each([
+    ['/ja', '時計'],
+    ['/ja/', '時計'],
+    ['/ja/time-in/tokyo', '世界時計'],
+    ['/ja/utc-converter/', '世界時計'],
+  ])('keeps the right tab current on %s', (pathname, label) => {
+    renderTabs(pathname)
+    expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent(
+      label
     )
-
-    const trigger = screen.getByRole('button', { name: 'メニューを開く' })
-    fireEvent.click(trigger)
-    fireEvent.keyDown(document, { key: 'Escape' })
-
-    expect(
-      screen.queryByRole('link', { name: 'タイマー' })
-    ).not.toBeInTheDocument()
-    expect(trigger).toHaveFocus()
   })
 
-  it('keeps the language and tools popovers mutually exclusive', () => {
+  it('marks no tab on the privacy page', () => {
+    renderTabs('/ja/privacy')
+    expect(screen.queryByRole('link', { current: 'page' })).toBeNull()
+  })
+})
+
+describe('SettingsButton', () => {
+  function openSettings() {
     render(
       <IntlWrapper locale="ja">
-        <HomeUtilityMenu />
+        <SettingsButton />
       </IntlWrapper>
     )
+    screen.getByRole('button', { name: '設定' }).focus()
+    fireEvent.click(screen.getByRole('button', { name: '設定' }))
+    return screen.getByRole('dialog', { name: '設定' })
+  }
 
-    fireEvent.click(screen.getByRole('button', { name: '言語: 日本語' }))
-    expect(screen.getAllByRole('option')).toHaveLength(7)
-    fireEvent.click(screen.getByRole('button', { name: 'メニューを開く' }))
+  it('opens and closes the settings', () => {
+    const dialog = openSettings()
 
-    expect(screen.queryByRole('option')).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: '世界時計' })).toBeInTheDocument()
+    // Browsers turn Escape into a cancel event on the dialog.
+    fireEvent(dialog, new Event('cancel', { cancelable: true }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '設定' })).toHaveFocus()
+
+    fireEvent.click(screen.getByRole('button', { name: '設定' }))
+    fireEvent.click(screen.getByRole('button', { name: '閉じる' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('supports listbox keyboard navigation and locale selection', () => {
-    navigation.push.mockClear()
-    render(
-      <IntlWrapper locale="ja">
-        <HomeUtilityMenu />
-      </IntlWrapper>
-    )
+  it('keeps the current tool when the language changes', () => {
+    navigation.pathname = '/ja/timer'
+    openSettings()
 
-    fireEvent.keyDown(screen.getByRole('button', { name: '言語: 日本語' }), {
-      key: 'ArrowDown',
-    })
-    expect(screen.getAllByRole('option')).toHaveLength(7)
-    expect(screen.getByRole('option', { name: '日本語 ja' })).toHaveFocus()
+    const language = screen.getByRole('combobox', { name: '言語' })
+    expect(within(language).getAllByRole('option')).toHaveLength(7)
+    expect(language).toHaveValue('ja')
 
-    fireEvent.keyDown(screen.getByRole('listbox', { name: '言語' }), {
-      key: 'ArrowDown',
-    })
-    expect(screen.getByRole('option', { name: '英語 en' })).toHaveFocus()
-
-    fireEvent.click(screen.getByRole('option', { name: '英語 en' }))
-
-    expect(navigation.push).toHaveBeenCalledWith('/en')
+    fireEvent.change(language, { target: { value: 'en' } })
+    expect(navigation.push).toHaveBeenCalledWith('/en/timer')
   })
 
-  it('changes and persists the global color theme', () => {
-    render(
-      <IntlWrapper locale="ja">
-        <HomeUtilityMenu />
-      </IntlWrapper>
-    )
-
-    const switcher = screen.getByRole('button', {
-      name: 'カラーテーマ：モノクロ。CorpITに変更',
-    })
-    fireEvent.click(switcher)
+  it('changes and persists the color theme', () => {
+    openSettings()
+    fireEvent.click(screen.getByRole('button', { name: 'CorpIT' }))
 
     expect(document.documentElement.dataset.colorTheme).toBe('corpit')
     expect(window.localStorage.getItem('clock-app:color-theme')).toBe('corpit')
-    expect(switcher).toHaveAccessibleName(
-      'カラーテーマ：CorpIT。モノクロに変更'
+    expect(screen.getByRole('button', { name: 'CorpIT' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
     )
+  })
+
+  it('switches between light and dark and remembers it', () => {
+    openSettings()
+
+    fireEvent.click(screen.getByRole('button', { name: 'ライト' }))
+    expect(document.documentElement).toHaveClass('light')
+    expect(window.localStorage.getItem('clock-app:appearance')).toBe('light')
+
+    fireEvent.click(screen.getByRole('button', { name: 'ダーク' }))
+    expect(document.documentElement).not.toHaveClass('light')
+  })
+
+  it('saves the time format and the seconds setting', () => {
+    openSettings()
+
+    fireEvent.click(screen.getByRole('button', { name: '12時間' }))
+    fireEvent.click(screen.getByRole('switch', { name: '秒を表示' }))
+
+    expect(
+      JSON.parse(window.localStorage.getItem('clock-app:settings:v1') ?? '')
+    ).toEqual({ hour12: true, showSeconds: false })
   })
 })

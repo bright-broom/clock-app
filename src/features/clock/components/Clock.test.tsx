@@ -1,6 +1,10 @@
-import { render, screen, act } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import {
+  __resetClockSettings,
+  updateClockSettings,
+} from '@/lib/settings/clockSettings'
 import { __resetCurrentTimeStore } from '@/lib/time/currentTime'
 import { IntlWrapper } from '@/test'
 
@@ -15,6 +19,8 @@ describe('Clock', () => {
 
   beforeEach(() => {
     __resetCurrentTimeStore()
+    __resetClockSettings()
+    window.localStorage.clear()
     vi.useFakeTimers()
     vi.setSystemTime(fixedInstant)
   })
@@ -118,5 +124,33 @@ describe('Clock', () => {
 
     expect(screen.getByRole('timer')).toBeInTheDocument()
     expect(screen.getByRole('status')).toBeInTheDocument()
+  })
+
+  it('follows the 12-hour and seconds settings', () => {
+    vi.setSystemTime(new Date('2024-01-15T11:30:45.000Z'))
+    render(
+      <IntlWrapper locale="ja">
+        <Clock />
+      </IntlWrapper>
+    )
+    act(() => updateClockSettings({ hour12: true, showSeconds: false }))
+
+    expect(screen.getByRole('timer')).toHaveTextContent('8:30午後')
+    expect(screen.queryByText('45')).toBeNull()
+  })
+
+  it('can show only the time, and Escape brings the rest back', () => {
+    render(
+      <IntlWrapper locale="ja">
+        <Clock />
+      </IntlWrapper>
+    )
+    const root = document.documentElement
+
+    fireEvent.click(screen.getByRole('button', { name: '時刻だけを表示' }))
+    expect(root).toHaveAttribute('data-time-only')
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(root).not.toHaveAttribute('data-time-only')
   })
 })

@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { IntlWrapper } from '@/test'
 
+import { __resetTimerList } from '../model/timerList'
 import { __resetTimerStore } from '../model/useTimer'
 import { __resetTimerAlarmStore } from '../model/useTimerAlarm'
 
@@ -16,6 +17,7 @@ describe('Timer', () => {
 
   beforeEach(() => {
     __resetTimerStore()
+    __resetTimerList()
     __resetTimerAlarmStore()
     window.localStorage.clear()
     vi.useFakeTimers()
@@ -32,6 +34,7 @@ describe('Timer', () => {
 
   afterEach(() => {
     __resetTimerStore()
+    __resetTimerList()
     __resetTimerAlarmStore()
     window.localStorage.clear()
     vi.useRealTimers()
@@ -149,13 +152,65 @@ describe('Timer', () => {
     )
   })
 
-  it('disables direct and step input while running', () => {
+  it('takes the duration controls away while running', () => {
     renderTimer()
     fireEvent.click(screen.getByRole('button', { name: '開始' }))
 
-    expect(screen.getByLabelText('分')).toBeDisabled()
-    expect(screen.getByRole('button', { name: '分を増やす' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: '15 分' })).toBeDisabled()
+    expect(screen.queryByLabelText('分')).toBeNull()
+    expect(screen.queryByRole('button', { name: '分を増やす' })).toBeNull()
+    expect(screen.queryByRole('button', { name: '15 分' })).toBeNull()
+  })
+
+  it('adds a minute while running', () => {
+    renderTimer()
+    fireEvent.click(screen.getByRole('button', { name: '1 分' }))
+    fireEvent.click(screen.getByRole('button', { name: '開始' }))
+    fireEvent.click(screen.getByRole('button', { name: '＋1分' }))
+
+    expect(screen.getByRole('timer')).toHaveAttribute(
+      'aria-label',
+      '残り 00 時間 02 分 00 秒'
+    )
+  })
+
+  it('runs several named timers and switches between them', () => {
+    renderTimer()
+    fireEvent.change(screen.getByRole('textbox', { name: '名前' }), {
+      target: { value: 'パスタ' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: '開始' }))
+    fireEvent.click(screen.getByRole('button', { name: 'タイマーを追加' }))
+
+    expect(screen.getByRole('button', { name: '開始' })).toBeEnabled()
+    fireEvent.click(screen.getByRole('button', { name: '5 分' }))
+    fireEvent.click(screen.getByRole('button', { name: '開始' }))
+    act(() => {
+      vi.advanceTimersByTime(60_000)
+    })
+
+    const others = within(screen.getByRole('list', { name: 'ほかのタイマー' }))
+    expect(others.getByRole('button')).toHaveTextContent('パスタ14:00')
+    expect(screen.getByRole('timer')).toHaveTextContent('4:00')
+
+    fireEvent.click(others.getByRole('button'))
+    expect(screen.getByRole('timer')).toHaveTextContent('14:00')
+    fireEvent.click(screen.getByRole('button', { name: 'タイマー 2を削除' }))
+    expect(screen.queryByRole('list', { name: 'ほかのタイマー' })).toBeNull()
+  })
+
+  it('moves from focus to rest in a repeating timer', () => {
+    renderTimer()
+    fireEvent.click(screen.getByRole('button', { name: '集中と休憩' }))
+    fireEvent.click(screen.getByRole('button', { name: '回数を減らす' }))
+    fireEvent.click(screen.getByRole('button', { name: '開始' }))
+    expect(screen.getByText('集中 1/3')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '＋1分' })).toBeNull()
+
+    act(() => {
+      vi.advanceTimersByTime(25 * 60_000)
+    })
+    expect(screen.getByText('休憩 1/3')).toBeInTheDocument()
+    expect(screen.getByRole('timer')).toHaveTextContent('5:00')
   })
 
   it('pauses, resumes, and resets', () => {
@@ -173,7 +228,7 @@ describe('Timer', () => {
     expect(screen.getByRole('timer')).toHaveAttribute('aria-label', pausedLabel)
 
     fireEvent.click(screen.getByRole('button', { name: '再開' }))
-    expect(screen.getByRole('button', { name: '一時停止' })).toBeEnabled()
+    fireEvent.click(screen.getByRole('button', { name: '一時停止' }))
     fireEvent.click(screen.getByRole('button', { name: 'リセット' }))
     expect(screen.getByRole('timer')).toHaveAttribute(
       'aria-label',

@@ -3,6 +3,7 @@
 import { playTimerAlarm } from './useTimerAlarm'
 
 const CLAIM_STORAGE_KEY = 'clock-app:timer-alarm-claim:v1'
+const MAIN_TIMER_ID = 'main'
 const CLAIM_LOCK_NAME = 'clock-app:timer-alarm'
 const CLAIM_VERSION = 1
 const FALLBACK_SETTLE_MS = 32
@@ -26,6 +27,14 @@ function getSourceId(): string {
   }
 
   return sourceId
+}
+
+// One claim per timer: otherwise a second timer's bell would overwrite the
+// first one's claim and another tab could ring it again.
+function claimKey(timerId: string): string {
+  return timerId === MAIN_TIMER_ID
+    ? CLAIM_STORAGE_KEY
+    : `${CLAIM_STORAGE_KEY}:${timerId}`
 }
 
 function getStorage(): Storage | null {
@@ -63,44 +72,45 @@ function parseClaim(raw: string | null): AlarmClaim | null {
   }
 }
 
-function readClaim(storage: Storage | null): AlarmClaim | null {
+function readClaim(storage: Storage | null, key: string): AlarmClaim | null {
   if (!storage) {
     return null
   }
 
   try {
-    return parseClaim(storage.getItem(CLAIM_STORAGE_KEY))
+    return parseClaim(storage.getItem(key))
   } catch {
     return null
   }
 }
 
-function writeClaim(storage: Storage, claim: AlarmClaim): boolean {
+function writeClaim(storage: Storage, key: string, claim: AlarmClaim): boolean {
   try {
-    storage.setItem(CLAIM_STORAGE_KEY, JSON.stringify(claim))
+    storage.setItem(key, JSON.stringify(claim))
     return true
   } catch {
     return false
   }
 }
 
-function removeOwnClaim(storage: Storage, claim: AlarmClaim) {
+function removeOwnClaim(storage: Storage, key: string, claim: AlarmClaim) {
   try {
-    const current = readClaim(storage)
+    const current = readClaim(storage, key)
     if (
       current?.completionKey === claim.completionKey &&
       current.sourceId === claim.sourceId
     ) {
-      storage.removeItem(CLAIM_STORAGE_KEY)
+      storage.removeItem(key)
     }
   } catch {}
 }
 
 async function attemptWithExclusiveOwnership(
   completionKey: string,
-  storage: Storage | null
+  storage: Storage | null,
+  key: string
 ): Promise<TimerAlarmRequestResult> {
-  const existing = readClaim(storage)
+  const existing = readClaim(storage, key)
   if (existing?.completionKey === completionKey) {
     return 'claimed'
   }
@@ -117,7 +127,7 @@ async function attemptWithExclusiveOwnership(
       sourceId: getSourceId(),
     }
 
-    if (!writeClaim(storage, claim)) {
+    if (!writeClaim(storage, key, claim)) {
       // sound already played; ignore storage errors
     }
   }
@@ -127,9 +137,10 @@ async function attemptWithExclusiveOwnership(
 
 async function attemptWithStorageElection(
   completionKey: string,
-  storage: Storage
+  storage: Storage,
+  key: string
 ): Promise<TimerAlarmRequestResult> {
-  const existing = readClaim(storage)
+  const existing = readClaim(storage, key)
   if (existing?.completionKey === completionKey) {
     return 'claimed'
   }
@@ -141,12 +152,12 @@ async function attemptWithStorageElection(
     sourceId: getSourceId(),
   }
 
-  if (!writeClaim(storage, claim)) {
-    return attemptWithExclusiveOwnership(completionKey, null)
+  if (!writeClaim(storage, key, claim)) {
+    return attemptWithExclusiveOwnership(completionKey, null, key)
   }
 
   await new Promise((resolve) => setTimeout(resolve, FALLBACK_SETTLE_MS))
-  const winner = readClaim(storage)
+  const winner = readClaim(storage, key)
   if (
     winner?.completionKey !== completionKey ||
     winner.sourceId !== claim.sourceId
@@ -158,24 +169,26 @@ async function attemptWithStorageElection(
     return 'played'
   }
 
-  removeOwnClaim(storage, claim)
+  removeOwnClaim(storage, key, claim)
   return 'unavailable'
 }
 
 export async function requestTimerCompletionAlarm(
-  completionKey: string
+  completionKey: string,
+  timerId: string = MAIN_TIMER_ID
 ): Promise<TimerAlarmRequestResult> {
+  const key = claimKey(timerId)
   const storage = getStorage()
 
   if (typeof navigator !== 'undefined' && navigator.locks) {
     return navigator.locks.request(CLAIM_LOCK_NAME, { mode: 'exclusive' }, () =>
-      attemptWithExclusiveOwnership(completionKey, storage)
+      attemptWithExclusiveOwnership(completionKey, storage, key)
     )
   }
 
   return storage
-    ? attemptWithStorageElection(completionKey, storage)
-    : attemptWithExclusiveOwnership(completionKey, null)
+    ? attemptWithStorageElection(completionKey, storage, key)
+    : attemptWithExclusiveOwnership(completionKey, null, key)
 }
 
 export function __resetTimerAlarmCoordinator() {

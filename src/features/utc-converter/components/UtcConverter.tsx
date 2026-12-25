@@ -13,8 +13,7 @@ type Props = {
 }
 
 const RESULT_GRID_CLASS = 'mt-6 grid gap-2 sm:grid-cols-2 sm:gap-3'
-const RESULT_CARD_CLASS =
-  'rounded-xl border border-border bg-background-overlay p-3'
+const RESULT_CARD_CLASS = 'rounded-2xl bg-background-overlay p-4'
 
 export function UtcConverter({ locale }: Props) {
   const t = useTranslations('seoPages.utcConverter')
@@ -30,10 +29,7 @@ export function UtcConverter({ locale }: Props) {
   const utcDate = useMemo(() => parseUtcInput(input), [input])
 
   return (
-    <div
-      className="rounded-xl border border-border p-4 sm:p-6"
-      aria-busy={!input && !touched}
-    >
+    <div className="w-full" aria-busy={!input && !touched}>
       <label
         className="block text-xs text-foreground-muted"
         htmlFor="utc-input"
@@ -49,7 +45,7 @@ export function UtcConverter({ locale }: Props) {
           setTouched(true)
         }}
         step={60}
-        className="mt-2 min-h-[44px] w-full min-w-0 appearance-none rounded-xl border border-border bg-background-overlay px-3 py-2 text-foreground outline-none transition-colors focus:border-foreground-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="mt-2 min-h-[44px] w-full min-w-0 appearance-none rounded-xl bg-background-overlay px-3 py-2 text-foreground outline-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       />
       <p className="mt-2 text-xs text-foreground-muted">{t('utcHint')}</p>
 

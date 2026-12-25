@@ -44,8 +44,7 @@ export default async function UtcConverterPage({ params }: Props) {
 
   return (
     <ToolPageShell
-      backHref={`/${locale}`}
-      backLabel={t('backToHome')}
+      back={{ href: `/${locale}/world-clock`, label: t('backToWorldClock') }}
       heading={t('heading')}
       description={t('description')}
     >

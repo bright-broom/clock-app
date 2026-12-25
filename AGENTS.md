@@ -40,7 +40,7 @@ src/
 
 ```typescript
 import { Clock } from '@/features/clock' // feature public API
-import { HomeUtilityMenu } from '@/components/layout/HomeUtilityMenu'
+import { TabBar } from '@/components/layout/TabBar'
 import { formatTimeInZone } from '@/lib/time' // server-safe utility
 import { useCurrentTime } from '@/lib/time/client' // client-only entry
 import { WebVitals } from '@/lib/web-vitals' // client components
@@ -109,13 +109,20 @@ Plain and quiet. The time is the only thing that should draw attention.
 - No glow, ambient gradients, glassmorphism (`backdrop-blur`), decorative
   orbits/grids, blur-in entrance animations, or glowing status dots.
 - No uppercase + wide letter-spacing "eyebrow" labels.
-- Solid backgrounds and thin borders. `shadow-lg` only on popover menus.
-- The only animation on the home clock is the 1s colon blink.
+- Solid backgrounds, no card borders. Group with space and thin divider lines.
+- One accent color, `now`. It marks the present: the line on the day, the
+  timer's waterline, the running stopwatch, the slider. Don't use it for
+  buttons or decoration.
+- Big numerals are `font-extralight`. The Latin font has digits of one width,
+  so `font-mono` isn't needed; it also breaks Japanese dates on iPhone.
+- Motion: the 1s colon blink on the home clock and the timer's level going down.
 
 ### Home Clock Layout
 
-HH:MM is centered. Seconds are `absolute` to the right so they don't shift
-the colon off center. The date sits below.
+Landscape: HH:MM is centered. Seconds are `absolute` to the right so they don't
+shift the colon off center. Portrait: hours are stacked over minutes, aligned
+left. The date sits in the top left corner. Anything that should disappear when
+only the time is shown carries `data-chrome`.
 
 ---
 

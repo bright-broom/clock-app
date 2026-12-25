@@ -38,8 +38,7 @@ export default async function PrivacyPage({ params }: Props) {
 
   return (
     <ToolPageShell
-      backHref={`/${locale}`}
-      backLabel={t('backToHome')}
+      back={{ href: `/${locale}`, label: t('backToHome') }}
       heading={t('heading')}
       description={t('description')}
     >

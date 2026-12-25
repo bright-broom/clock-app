@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   appId: 'dev.brightbroom.clock',
-  appName: 'Simple Clock',
+  appName: 'Hitome Clock',
   webDir: 'out',
   ios: {
     contentInset: 'never',
