@@ -24,7 +24,7 @@ export function Clock() {
         aria-label={t('time.loading')}
       >
         <div
-          className="text-[clamp(4rem,16vw,10rem)] font-extralight text-foreground-disabled"
+          className="text-[clamp(4rem,22vw,10rem)] font-extralight text-foreground-disabled"
           aria-hidden="true"
         >
           --:--:--
@@ -50,7 +50,7 @@ export function Clock() {
         {timeZone.replaceAll('_', ' ')}
       </p>
 
-      <div className="relative inline-flex items-baseline text-[clamp(4rem,16vw,10rem)] font-extralight leading-none tracking-tight text-foreground">
+      <div className="relative inline-flex items-baseline text-[clamp(4rem,22vw,10rem)] font-extralight leading-none tracking-tight text-foreground">
         <span className="tabular-nums">{hours}</span>
         <span
           className="colon-blink mx-[0.05em] -translate-y-[0.1em]"
