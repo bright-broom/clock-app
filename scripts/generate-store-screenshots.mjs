@@ -98,6 +98,7 @@ const languages = {
 }
 
 // App Store: 6.9-inch iPhone and 13-inch iPad. Microsoft Store: desktop.
+// timerLeft and focusLeft are minutes, chosen so the level never crosses text.
 const devices = {
   iphone: {
     width: 440,
@@ -106,6 +107,8 @@ const devices = {
     caption: 210,
     card: 372,
     text: 40,
+    timerLeft: 6.7,
+    focusLeft: 13.4,
   },
   ipad: {
     width: 1032,
@@ -114,8 +117,16 @@ const devices = {
     caption: 250,
     card: 860,
     text: 56,
+    timerLeft: 3.2,
+    focusLeft: 6.2,
   },
-  windows: { width: 1280, height: 720, scale: 1.5 },
+  windows: {
+    width: 1280,
+    height: 720,
+    scale: 1.5,
+    timerLeft: 1.35,
+    focusLeft: 2.3,
+  },
 }
 
 const timer = (durationMs, endsAt) =>
@@ -126,8 +137,7 @@ const timer = (durationMs, endsAt) =>
     timer: { status: 'running', durationMs, endsAt },
   })
 
-// On wide screens the level sits below the digits instead of crossing a label.
-function savedState(now, names, narrow) {
+function savedState(now, names, device) {
   const [main, ...others] = names
   return {
     'clock-app:timers:v1': JSON.stringify({
@@ -142,16 +152,13 @@ function savedState(now, names, narrow) {
       ],
       selectedId: 'main',
     }),
-    'clock-app:timer:v2': timer(
-      12 * MINUTE,
-      now + (narrow ? 6.7 : 3.2) * MINUTE
-    ),
+    'clock-app:timer:v2': timer(12 * MINUTE, now + device.timerLeft * MINUTE),
     'clock-app:timer:v2:t0': timer(4 * MINUTE, now + 2.15 * MINUTE),
     'clock-app:timer:v2:t1': timer(50 * MINUTE, now + 34.9 * MINUTE),
   }
 }
 
-function focusState(now, names, narrow) {
+function focusState(now, names, device) {
   const cycle = { focusMs: 25 * MINUTE, restMs: 5 * MINUTE, rounds: 4 }
   return {
     'clock-app:timers:v1': JSON.stringify({
@@ -160,7 +167,8 @@ function focusState(now, names, narrow) {
     }),
     'clock-app:timer:v2': timer(
       115 * MINUTE,
-      now + (narrow ? 73.4 : 66.2) * MINUTE
+      // 60 minutes follow the second focus round.
+      now + (60 + device.focusLeft) * MINUTE
     ),
   }
 }
@@ -241,7 +249,7 @@ for (const [locale, [timezoneId, offset, captions, names]] of Object.entries(
         (entries) => {
           for (const [key, value] of entries) localStorage.setItem(key, value)
         },
-        Object.entries(scene.state?.(now, names, name === 'iphone') ?? {})
+        Object.entries(scene.state?.(now, names, device) ?? {})
       )
       await page.goto(`${baseUrl}/${locale}${scene.path}`)
       await page.getByRole('timer').first().waitFor()
