@@ -28,6 +28,10 @@ Web 版の全ページを静的に書き出し、Capacitor のアプリに同梱
 
 ストアに載せる名前と説明文（7 言語）は [store-listing](./store-listing/README.md) にある。
 
+### 消してはいけない設定
+
+App ターゲットの `OTHER_LDFLAGS`（`-weak_framework SwiftUICore`）。iOS 17 には SwiftUICore がなく、外すと iOS 17 で起動した直後に落ちる。iOS 18 以降では落ちないので気づきにくい。ウィジェットのターゲットに足すと、リンクに失敗する。
+
 ### ビルドとアップロード
 
 ```bash
