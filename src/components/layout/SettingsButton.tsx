@@ -19,8 +19,9 @@ import { SettingsIcon } from '@/components/ui/AppIcons'
 import { Dialog } from '@/components/ui/Dialog'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { defaultLocale, isLocale, locales } from '@/lib'
-import { saveLocalePreference } from '@/lib/native'
+import { isNativeApp, saveLocalePreference } from '@/lib/native'
 import { updateClockSettings, useClockSettings } from '@/lib/settings'
+import { APP_STORE_URL } from '@/lib/storeLinks'
 
 function SettingsForm({ onNavigate }: { onNavigate: () => void }) {
   const t = useTranslations('settings')
@@ -118,6 +119,16 @@ function SettingsForm({ onNavigate }: { onNavigate: () => void }) {
       >
         {tPages('privacy')}
       </Link>
+      {!isNativeApp && (
+        <a
+          href={APP_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-6 inline-flex min-h-[44px] items-center text-sm text-foreground-muted underline-offset-4 hover:text-foreground hover:underline [@media(display-mode:standalone)]:hidden"
+        >
+          App Store
+        </a>
+      )}
     </div>
   )
 }
