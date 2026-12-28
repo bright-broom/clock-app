@@ -18,6 +18,7 @@ import { isNativeApp } from '@/lib/native'
 import { ServiceWorkerRegistration } from '@/lib/pwa'
 import { createLocalizedAlternates } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site'
+import { APP_STORE_ID } from '@/lib/storeLinks'
 import { WebVitals } from '@/lib/web-vitals'
 
 import '@/components/theme/theme.css'
@@ -120,6 +121,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [`${siteUrl}/${locale}/opengraph-image`],
     },
     verification,
+    ...(APP_STORE_ID ? { itunes: { appId: APP_STORE_ID } } : {}),
   }
 }
 

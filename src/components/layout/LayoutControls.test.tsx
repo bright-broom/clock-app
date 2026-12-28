@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type * as NativeModule from '@/lib/native'
 import { __resetClockSettings } from '@/lib/settings/clockSettings'
 import { IntlWrapper } from '@/test'
 
@@ -10,6 +11,15 @@ import { TabBar } from './TabBar'
 const navigation = vi.hoisted(() => ({
   pathname: '/ja',
   push: vi.fn(),
+}))
+
+const native = vi.hoisted(() => ({ isNativeApp: false }))
+
+vi.mock('@/lib/native', async (importOriginal) => ({
+  ...(await importOriginal<typeof NativeModule>()),
+  get isNativeApp() {
+    return native.isNativeApp
+  },
 }))
 
 vi.mock('next/navigation', () => ({
@@ -140,5 +150,26 @@ describe('SettingsButton', () => {
     expect(
       JSON.parse(window.localStorage.getItem('clock-app:settings:v1') ?? '')
     ).toEqual({ hour12: true, showSeconds: false })
+  })
+
+  it('links to the App Store on the web, but not when installed', () => {
+    openSettings()
+
+    const link = screen.getByRole('link', { name: 'App Store' })
+    expect(link).toHaveAttribute(
+      'href',
+      'https://apps.apple.com/app/id6852049976'
+    )
+    expect(link).toHaveClass('[@media(display-mode:standalone)]:hidden')
+  })
+
+  it('does not link to the App Store inside the iOS app', () => {
+    native.isNativeApp = true
+    try {
+      openSettings()
+      expect(screen.queryByRole('link', { name: 'App Store' })).toBeNull()
+    } finally {
+      native.isNativeApp = false
+    }
   })
 })
