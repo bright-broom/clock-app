@@ -5,3 +5,7 @@ export const APP_STORE_URL =
   process.env.NEXT_PUBLIC_APP_TARGET === 'ios'
     ? undefined
     : 'https://apps.apple.com/app/id6852049976'
+export const MICROSOFT_STORE_URL =
+  process.env.NEXT_PUBLIC_APP_TARGET === 'ios'
+    ? undefined
+    : 'https://apps.microsoft.com/detail/9PM6MF8GVG9L'
