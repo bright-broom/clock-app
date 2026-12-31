@@ -3,6 +3,7 @@
 Next.js で作った時計アプリです。時計のほかにタイマー、ストップウォッチ、世界時計、UTC 変換があります。
 
 iPhone / iPad 版は [App Store](https://apps.apple.com/jp/app/id6852049976) で無料で配布しています。
+Windows 版は [Microsoft Store](https://apps.microsoft.com/detail/9PM6MF8GVG9L) で無料で配布しています。
 
 時刻はブラウザのタイムゾーンで表示します（表示言語とは関係なし）。
 

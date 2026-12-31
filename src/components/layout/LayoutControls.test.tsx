@@ -152,22 +152,23 @@ describe('SettingsButton', () => {
     ).toEqual({ hour12: true, showSeconds: false })
   })
 
-  it('links to the App Store on the web, but not when installed', () => {
+  it.each([
+    ['App Store', 'https://apps.apple.com/app/id6852049976'],
+    ['Microsoft Store', 'https://apps.microsoft.com/detail/9PM6MF8GVG9L'],
+  ])('links to the %s on the web, but not when installed', (name, href) => {
     openSettings()
 
-    const link = screen.getByRole('link', { name: 'App Store' })
-    expect(link).toHaveAttribute(
-      'href',
-      'https://apps.apple.com/app/id6852049976'
-    )
+    const link = screen.getByRole('link', { name })
+    expect(link).toHaveAttribute('href', href)
     expect(link).toHaveClass('[@media(display-mode:standalone)]:hidden')
   })
 
-  it('does not link to the App Store inside the iOS app', () => {
+  it('does not link to the stores inside the iOS app', () => {
     native.isNativeApp = true
     try {
       openSettings()
       expect(screen.queryByRole('link', { name: 'App Store' })).toBeNull()
+      expect(screen.queryByRole('link', { name: 'Microsoft Store' })).toBeNull()
     } finally {
       native.isNativeApp = false
     }

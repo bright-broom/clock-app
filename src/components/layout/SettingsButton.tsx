@@ -21,7 +21,22 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { defaultLocale, isLocale, locales } from '@/lib'
 import { isNativeApp, saveLocalePreference } from '@/lib/native'
 import { updateClockSettings, useClockSettings } from '@/lib/settings'
-import { APP_STORE_URL } from '@/lib/storeLinks'
+import { APP_STORE_URL, MICROSOFT_STORE_URL } from '@/lib/storeLinks'
+
+type StoreLinkProps = { href: string | undefined; children: string }
+
+function StoreLink({ href, children }: StoreLinkProps) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="ml-6 inline-flex min-h-[44px] items-center text-sm text-foreground-muted underline-offset-4 hover:text-foreground hover:underline [@media(display-mode:standalone)]:hidden"
+    >
+      {children}
+    </a>
+  )
+}
 
 function SettingsForm({ onNavigate }: { onNavigate: () => void }) {
   const t = useTranslations('settings')
@@ -120,14 +135,10 @@ function SettingsForm({ onNavigate }: { onNavigate: () => void }) {
         {tPages('privacy')}
       </Link>
       {!isNativeApp && (
-        <a
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ml-6 inline-flex min-h-[44px] items-center text-sm text-foreground-muted underline-offset-4 hover:text-foreground hover:underline [@media(display-mode:standalone)]:hidden"
-        >
-          App Store
-        </a>
+        <>
+          <StoreLink href={APP_STORE_URL}>App Store</StoreLink>
+          <StoreLink href={MICROSOFT_STORE_URL}>Microsoft Store</StoreLink>
+        </>
       )}
     </div>
   )
